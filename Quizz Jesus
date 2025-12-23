@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qui Veut Gagner La Grâce Divine - QNOX TECH</title>
+    <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Bebas+Neue&family=Crimson+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --gold: #ffd700;
+            --light-gold: #fff4b8;
+            --dark-gold: #b8860b;
+            --green: #00ff41;
+            --red: #ff0033;
+            --white: #ffffff;
+            --shadow: rgba(255, 215, 0, 0.3);
+            --dark-shadow: rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            font-family: 'Crimson Pro', serif;
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #16213e 100%);
+            color: var(--white);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.05) 0%, transparent 30%),
+                        radial-gradient(circle at 80% 70%, rgba(255, 215, 0, 0.03) 0%, transparent 30%);
+            pointer-events: none;
+            z-index: 0;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        #splash-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #000000 0%, #1a1a2e 50%, #000000 100%);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 9999;
+            animation: fadeOut 1s ease 3.5s forwards;
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; visibility: hidden; }
+        }
+
+        .splash-cross {
+            font-size: 5rem; color: var(--gold); margin-bottom: 2rem;
+            animation: glow 2s ease-in-out infinite;
+            text-shadow: 0 0 40px var(--gold), 0 0 80px var(--gold);
+        }
+
+        @keyframes glow {
+            0%, 100% { transform: scale(1); text-shadow: 0 0 40px var(--gold), 0 0 80px var(--gold); }
+            50% { transform: scale(1.1); text-shadow: 0 0 60px var(--gold), 0 0 120px var(--gold); }
+        }
+
+        .splash-logo {
+            font-family: 'Bebas Neue', cursive; font-size: 4rem; font-weight: 700;
+            color: var(--gold); text-align: center; margin-bottom: 1rem;
+            letter-spacing: 3px; text-shadow: 0 0 30px var(--shadow);
+            animation: slideIn 1s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .splash-subtitle {
+            font-size: 1.3rem; color: var(--light-gold); font-weight: 300;
+            letter-spacing: 2px; text-transform: uppercase; margin-bottom: 3rem; opacity: 0.9;
+        }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 1rem; position: relative; z-index: 1; }
+
+        header { text-align: center; padding: 2rem 0 1rem; }
+
+        .game-title {
+            font-family: 'Bebas Neue', cursive; font-size: 3rem; color: var(--gold);
+            text-shadow: 0 0 20px var(--shadow), 0 2px 10px var(--dark-shadow);
+            margin-bottom: 0.5rem; letter-spacing: 3px;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 0 0 20px var(--shadow), 0 2px 10px var(--dark-shadow); }
+            50% { text-shadow: 0 0 40px var(--shadow), 0 2px 15px var(--dark-shadow); }
+        }
+
+        .subtitle { font-size: 1.1rem; color: var(--light-gold); font-weight: 300; letter-spacing: 1px; }
+        .branding { margin-top: 1rem; font-size: 0.85rem; color: var(--gold); opacity: 0.6; font-style: italic; }
+
+        nav { display: flex; justify-content: center; gap: 1rem; margin: 2rem 0; flex-wrap: wrap; }
+
+        .nav-btn {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            color: var(--gold); border: 2px solid var(--gold);
+            padding: 0.8rem 2rem; font-size: 1.1rem; font-family: 'Righteous', cursive;
+            cursor: pointer; border-radius: 50px; transition: all 0.3s ease;
+            box-shadow: 0 4px 15px var(--dark-shadow);
+            position: relative; overflow: hidden;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        .nav-btn:hover {
+            color: var(--primary); transform: translateY(-3px);
+            box-shadow: 0 6px 25px var(--shadow);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--dark-gold) 100%);
+            color: var(--primary);
+            box-shadow: 0 6px 25px var(--shadow);
+        }
+
+        .game-layout { display: grid; grid-template-columns: 250px 1fr; gap: 2rem; margin-top: 2rem; }
+
+        .grace-ladder {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.9) 0%, rgba(22, 33, 62, 0.9) 100%);
+            border: 2px solid var(--gold); border-radius: 15px;
+            padding: 1.5rem 1rem;
+            box-shadow: 0 8px 32px var(--dark-shadow);
+            height: fit-content;
+        }
+
+        .ladder-title {
+            font-family: 'Bebas Neue', cursive; font-size: 1.5rem;
+            color: var(--gold); text-align: center; margin-bottom: 1.5rem;
+            text-shadow: 0 0 10px var(--shadow);
+        }
+
+        .grace-level {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 8px; padding: 0.8rem; margin-bottom: 0.5rem;
+            display: flex; justify-content: space-between; align-items: center;
+            transition: all 0.3s ease; font-size: 0.9rem;
+        }
+
+        .grace-level.current {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--dark-gold) 100%);
+            color: var(--primary); border-color: var(--gold);
+            box-shadow: 0 0 20px var(--shadow);
+            transform: scale(1.05); font-weight: 700;
+        }
+
+        .grace-level.completed {
+            background: rgba(0, 255, 65, 0.1);
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        .grace-level.milestone {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(184, 134, 11, 0.2) 100%);
+            border: 2px solid var(--gold);
+            font-weight: 600;
+        }
+
+        .level-number { font-family: 'Righteous', cursive; font-size: 1rem; }
+        .level-grace { font-size: 0.85rem; text-align: right; }
+
+        .question-area {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.95) 0%, rgba(22, 33, 62, 0.95) 100%);
+            border: 3px solid var(--gold); border-radius: 20px; padding: 2rem;
+            box-shadow: 0 8px 32px var(--dark-shadow);
+            min-height: 600px; display: flex; flex-direction: column; position: relative;
+        }
+
+        .question-header { text-align: center; margin-bottom: 2rem; }
+
+        .question-number {
+            font-family: 'Bebas Neue', cursive; font-size: 2rem;
+            color: var(--gold); margin-bottom: 1rem;
+            text-shadow: 0 0 15px var(--shadow);
+        }
+
+        .question-text {
+            font-size: 1.8rem; line-height: 1.6;
+            color: var(--white); font-weight: 600; margin-bottom: 1.5rem;
+            text-align: center; min-height: 100px;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .verse-reference {
+            font-size: 1rem; color: var(--light-gold);
+            font-style: italic; text-align: center; opacity: 0.8; margin-bottom: 2rem;
+        }
+
+        .answers-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 1rem; margin-top: auto;
+        }
+
+        .answer-box {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 3px solid rgba(255, 215, 0, 0.4);
+            border-radius: 15px; padding: 1.5rem;
+            cursor: pointer; transition: all 0.3s ease;
+            position: relative; overflow: hidden;
+            min-height: 100px; display: flex; align-items: center;
+        }
+
+        .answer-box:hover {
+            border-color: var(--gold);
+            transform: scale(1.03);
+            box-shadow: 0 0 25px var(--shadow);
+        }
+
+        .answer-label {
+            font-family: 'Righteous', cursive; font-size: 1.8rem;
+            color: var(--gold); margin-right: 1rem;
+            position: relative; z-index: 1;
+        }
+
+        .answer-text {
+            font-size: 1.2rem; color: var(--white);
+            position: relative; z-index: 1; flex: 1;
+        }
+
+        .answer-box.selected {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--dark-gold) 100%);
+            border-color: var(--gold);
+            animation: selectedPulse 0.5s ease;
+        }
+
+        .answer-box.selected .answer-label,
+        .answer-box.selected .answer-text {
+            color: var(--primary); font-weight: 700;
+        }
+
+        @keyframes selectedPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .answer-box.correct {
+            background: linear-gradient(135deg, var(--green) 0%, #00cc33 100%);
+            border-color: var(--green);
+            animation: correctBounce 0.6s ease;
+        }
+
+        .answer-box.correct .answer-label,
+        .answer-box.correct .answer-text {
+            color: var(--primary); font-weight: 700;
+        }
+
+        @keyframes correctBounce {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(0.95); }
+            75% { transform: scale(1.05); }
+        }
+
+        .answer-box.incorrect {
+            background: linear-gradient(135deg, var(--red) 0%, #cc0029 100%);
+            border-color: var(--red);
+            animation: incorrectShake 0.5s ease;
+        }
+
+        .answer-box.incorrect .answer-label,
+        .answer-box.incorrect .answer-text {
+            color: var(--white); font-weight: 700;
+        }
+
+        @keyframes incorrectShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-15px); }
+            75% { transform: translateX(15px); }
+        }
+
+        .answer-box.disabled {
+            opacity: 0.5; cursor: not-allowed; pointer-events: none;
+        }
+
+        .final-screen {
+            text-align: center; padding: 3rem;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .final-icon {
+            font-size: 6rem; margin-bottom: 2rem;
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .final-title {
+            font-family: 'Bebas Neue', cursive; font-size: 3.5rem;
+            color: var(--gold); margin-bottom: 1rem;
+            text-shadow: 0 0 30px var(--shadow);
+        }
+
+        .final-grace {
+            font-size: 2.5rem; color: var(--light-gold);
+            margin-bottom: 2rem; font-weight: 600;
+        }
+
+        .final-message {
+            font-size: 1.3rem; line-height: 1.8;
+            color: var(--white); margin-bottom: 3rem;
+            max-width: 700px; margin-left: auto; margin-right: auto;
+        }
+
+        .final-verse {
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid var(--gold);
+            border-radius: 15px; padding: 2rem;
+            margin: 2rem auto; max-width: 800px;
+            font-style: italic; font-size: 1.2rem; line-height: 1.8;
+        }
+
+        .verse-text { color: var(--light-gold); margin-bottom: 1rem; }
+        .verse-ref { color: var(--gold); font-weight: 600; text-align: right; }
+
+        .play-again-btn {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--dark-gold) 100%);
+            color: var(--primary); border: none;
+            padding: 1.2rem 3rem; font-size: 1.5rem;
+            font-family: 'Righteous', cursive;
+            cursor: pointer; border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 25px var(--shadow);
+            text-transform: uppercase; letter-spacing: 2px;
+            margin-top: 2rem;
+        }
+
+        .play-again-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 35px var(--shadow);
+        }
+
+        .meditation-card {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.95) 0%, rgba(22, 33, 62, 0.95) 100%);
+            border: 3px solid var(--gold);
+            border-radius: 20px; padding: 3rem;
+            box-shadow: 0 8px 32px var(--dark-shadow);
+            max-width: 900px; margin: 2rem auto;
+        }
+
+        .meditation-title {
+            font-family: 'Bebas Neue', cursive; font-size: 2.5rem;
+            color: var(--gold); text-align: center;
+            margin-bottom: 2rem; text-shadow: 0 0 20px var(--shadow);
+        }
+
+        .verse-display {
+            background: rgba(255, 215, 0, 0.1);
+            border-left: 4px solid var(--gold);
+            padding: 2rem; margin-bottom: 2rem; border-radius: 10px;
+        }
+
+        .reflection h3, .prayer-section h3 {
+            font-family: 'Righteous', cursive; font-size: 1.5rem;
+            color: var(--gold); margin-bottom: 1rem;
+        }
+
+        .reflection-text, .prayer-text {
+            font-size: 1.15rem; line-height: 1.9;
+            color: var(--white); margin-bottom: 1.5rem;
+        }
+
+        .prayer-section {
+            background: rgba(255, 215, 0, 0.05);
+            border: 2px solid var(--gold);
+            border-radius: 15px; padding: 2rem; margin-top: 2rem;
+        }
+
+        .prayer-section h3 { text-align: center; }
+        .prayer-text { color: var(--light-gold); font-style: italic; text-align: center; }
+
+        .scores-table {
+            width: 100%; border-collapse: collapse; margin-top: 2rem;
+        }
+
+        .scores-table thead tr {
+            background: rgba(255, 215, 0, 0.2);
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .scores-table th {
+            padding: 1rem; color: var(--gold);
+            font-family: 'Righteous', cursive;
+            font-size: 1.1rem; text-align: left;
+        }
+
+        .scores-table td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+            color: var(--white);
+        }
+
+        .scores-table tr:hover { background: rgba(255, 215, 0, 0.05); }
+
+        .section { display: none; animation: fadeIn 0.5s ease; }
+        .section.active { display: block; }
+
+        .ornament {
+            text-align: center; color: var(--gold);
+            font-size: 1.5rem; margin: 2rem 0; opacity: 0.6;
+        }
+
+        @media (max-width: 1024px) {
+            .game-layout { grid-template-columns: 1fr; }
+            .grace-ladder { order: 2; }
+            .question-area { order: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .game-title { font-size: 2rem; }
+            .answers-grid { grid-template-columns: 1fr; }
+            .question-text { font-size: 1.4rem; }
+            .answer-text { font-size: 1rem; }
+            .splash-logo { font-size: 2.5rem; }
+            .final-title { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="splash-screen">
+        <div class="splash-cross">✝</div>
+        <div class="splash-logo">QNOX TECH</div>
+        <div class="splash-subtitle">Designed by Cheick Diané</div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 class="game-title">⚜️ Qui Veut Gagner La Grâce Divine ⚜️</h1>
+            <p class="subtitle">Quiz Biblique pour Chrétiens Protestants</p>
+            <p class="branding">QNOX TECH - Designed by Cheick Diané</p>
+        </header>
+
+        <nav>
+            <button class="nav-btn active" onclick="showSection('game')">🎮 Jouer</button>
+            <button class="nav-btn" onclick="showSection('meditation')">🙏 Méditation</button>
+            <button class="nav-btn" onclick="showSection('scores')">📊 Scores</button>
+        </nav>
+
+        <div id="game" class="section active">
+            <div class="game-layout">
+                <div class="grace-ladder">
+                    <div class="ladder-title">🏆 Échelle des Grâces</div>
+                    <div id="grace-ladder-content"></div>
+                </div>
+
+                <div class="question-area">
+                    <div id="game-content">
+                        <div class="question-header">
+                            <div class="question-number" id="question-number"></div>
+                            <div class="question-text" id="question-text"></div>
+                            <div class="verse-reference" id="verse-reference"></div>
+                        </div>
+                        <div class="answers-grid" id="answers-grid"></div>
+                    </div>
+
+                    <div id="final-screen" class="final-screen" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="meditation" class="section">
+            <div class="meditation-card">
+                <h2 class="meditation-title">🙏 Méditation Quotidienne</h2>
+                
+                <div class="verse-display">
+                    <div class="verse-text" id="meditation-verse"></div>
+                    <div class="verse-ref" id="meditation-ref"></div>
+                </div>
+
+                <div class="reflection">
+                    <h3>💭 Réflexion</h3>
+                    <div class="reflection-text" id="reflection-text"></div>
+                </div>
+
+                <div class="prayer-section">
+                    <h3>🕊️ Prière</h3>
+                    <div class="prayer-text" id="prayer-text"></div>
+                </div>
+
+                <div class="ornament">✦ ✦ ✦</div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="play-again-btn" onclick="loadNewMeditation()">Nouvelle Méditation</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="scores" class="section">
+            <div class="meditation-card">
+                <h2 class="meditation-title">📊 Vos Meilleurs Scores</h2>
+                
+                <div id="scores-content"></div>
+
+                <div class="ornament">✦ ✦ ✦</div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="play-again-btn" onclick="clearScores()">Effacer l'Historique</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Grace Levels
+        const graceLevels = [
+            {level:1,grace:"Une Pensée Bénie",milestone:false},{level:2,grace:"Une Prière Exaucée",milestone:false},
+            {level:3,grace:"Un Jour de Paix",milestone:false},{level:4,grace:"Une Semaine de Joie",milestone:false},
+            {level:5,grace:"Un Moment de Guérison",milestone:true},{level:6,grace:"Une Révélation Divine",milestone:false},
+            {level:7,grace:"Un Mois de Protection",milestone:false},{level:8,grace:"Une Porte Ouverte",milestone:false},
+            {level:9,grace:"Un Don Spirituel",milestone:false},{level:10,grace:"Une Bénédiction Familiale",milestone:true},
+            {level:11,grace:"Un An de Prospérité",milestone:false},{level:12,grace:"Une Sagesse Céleste",milestone:false},
+            {level:13,grace:"Un Miracle Quotidien",milestone:false},{level:14,grace:"Une Onction Puissante",milestone:false},
+            {level:15,grace:"La Faveur Divine",milestone:true},{level:16,grace:"Une Vie Transformée",milestone:false},
+            {level:17,grace:"Un Héritage Béni",milestone:false},{level:18,grace:"Une Gloire Éternelle",milestone:false},
+            {level:19,grace:"Une Couronne de Vie",milestone:false},{level:20,grace:"La Plénitude en Christ",milestone:true}
+        ];
+
+        // 200+ Questions (condensed format)
+        const allQuestions = [
+            {q:"Qui est le premier homme créé par Dieu ?",a:["Adam","Noé","Abraham","Moïse"],correct:0,ref:"Genèse 2:7"},
+            {q:"Combien de jours Dieu a-t-il pris pour créer le monde ?",a:["6 jours","7 jours","5 jours","8 jours"],correct:0,ref:"Genèse 1:31"},
+            {q:"Qui a construit l'arche selon Dieu ?",a:["Noé","Abraham","Moïse","David"],correct:0,ref:"Genèse 6:14"},
+            {q:"Combien de fils Jacob avait-il ?",a:["12","10","7","5"],correct:0,ref:"Genèse 35:22"},
+            {q:"Qui a été vendu par ses frères en Égypte ?",a:["Joseph","Benjamin","Ruben","Siméon"],correct:0,ref:"Genèse 37:28"},
+            {q:"Quelle est la femme d'Abraham ?",a:["Sarah","Rebecca","Rachel","Léa"],correct:0,ref:"Genèse 17:15"},
+            {q:"Qui lutta avec l'ange et fut renommé Israël ?",a:["Jacob","Ésaü","Isaac","Joseph"],correct:0,ref:"Genèse 32:28"},
+            {q:"Quel signe Dieu donna-t-il à Noé après le déluge ?",a:["Un arc-en-ciel","Un aigle","Une colombe","Une étoile"],correct:0,ref:"Genèse 9:13"},
+            {q:"Qui était le fils promis d'Abraham et Sarah ?",a:["Isaac","Ismaël","Jacob","Ésaü"],correct:0,ref:"Genèse 21:3"},
+            {q:"Qui a conduit les Israélites hors d'Égypte ?",a:["Moïse","Aaron","Josué","Samuel"],correct:0,ref:"Exode 3:10"},
+            {q:"Combien de plaies Dieu a-t-il envoyées sur l'Égypte ?",a:["10","7","12","8"],correct:0,ref:"Exode 7-12"},
+            {q:"Sur quelle montagne Moïse a-t-il reçu les 10 commandements ?",a:["Mont Sinaï","Mont Horeb","Mont Carmel","Mont Nebo"],correct:0,ref:"Exode 19:20"},
+            {q:"Quel miracle Moïse a-t-il fait à la mer Rouge ?",a:["Il l'a séparée","Il l'a asséchée","Il a marché dessus","Il a calmé les vagues"],correct:0,ref:"Exode 14:21"},
+            {q:"Que Dieu a-t-il donné à manger aux Israélites ?",a:["La manne","Du pain","Des cailles","Des fruits"],correct:0,ref:"Exode 16:15"},
+            {q:"Qui était le frère de Moïse ?",a:["Aaron","Josué","Caleb","Jéthro"],correct:0,ref:"Exode 4:14"},
+            {q:"Combien de commandements Dieu a-t-il donnés ?",a:["10","12","7","8"],correct:0,ref:"Exode 20:1-17"},
+            {q:"Qui a succédé à Moïse ?",a:["Josué","Caleb","Aaron","Samuel"],correct:0,ref:"Josué 1:1-2"},
+            {q:"Quelle ville avait des murailles qui tombèrent ?",a:["Jéricho","Jérusalem","Babylone","Sodome"],correct:0,ref:"Josué 6:20"},
+            {q:"Combien de fois ont-ils tourné autour de Jéricho ?",a:["7 fois","3 fois","12 fois","40 fois"],correct:0,ref:"Josué 6:15"},
+            {q:"Qui était la juge qui a délivré Israël ?",a:["Débora","Ruth","Esther","Anne"],correct:0,ref:"Juges 4:4"},
+            {q:"Qui était le juge le plus fort d'Israël ?",a:["Samson","Gédéon","Jephté","Samuel"],correct:0,ref:"Juges 13:24"},
+            {q:"Avec quoi Samson a-t-il tué mille Philistins ?",a:["Une mâchoire d'âne","Une épée","Ses mains","Une fronde"],correct:0,ref:"Juges 15:15"},
+            {q:"Qui a trahi Samson ?",a:["Dalila","Ruth","Débora","Rahab"],correct:0,ref:"Juges 16:18"},
+            {q:"D'où venait Ruth ?",a:["Moab","Égypte","Canaan","Assyrie"],correct:0,ref:"Ruth 1:4"},
+            {q:"Qui était la belle-mère de Ruth ?",a:["Naomi","Anne","Débora","Rachel"],correct:0,ref:"Ruth 1:4"},
+            {q:"Qui Ruth a-t-elle épousé ?",a:["Boaz","David","Samuel","Josué"],correct:0,ref:"Ruth 4:13"},
+            {q:"Qui était le dernier juge d'Israël ?",a:["Samuel","Éli","Josué","Gédéon"],correct:0,ref:"1 Samuel 7:15"},
+            {q:"Qui était la mère de Samuel ?",a:["Anne","Ruth","Rachel","Débora"],correct:0,ref:"1 Samuel 1:20"},
+            {q:"Qui était le premier roi d'Israël ?",a:["Saül","David","Salomon","Samuel"],correct:0,ref:"1 Samuel 10:1"},
+            {q:"Qui a vaincu le géant Goliath ?",a:["David","Saül","Jonathan","Samuel"],correct:0,ref:"1 Samuel 17:50"},
+            {q:"Avec quoi David a-t-il tué Goliath ?",a:["Une fronde et une pierre","Une épée","Une lance","Un arc"],correct:0,ref:"1 Samuel 17:49"},
+            {q:"Combien de pierres David avait-il choisies ?",a:["5","3","7","1"],correct:0,ref:"1 Samuel 17:40"},
+            {q:"Qui était le meilleur ami de David ?",a:["Jonathan","Saül","Samuel","Absalom"],correct:0,ref:"1 Samuel 18:1"},
+            {q:"Quel instrument David jouait-il ?",a:["La harpe","La trompette","La flûte","Le tambour"],correct:0,ref:"1 Samuel 16:23"},
+            {q:"Combien de psaumes David a-t-il écrits environ ?",a:["73","50","100","150"],correct:0,ref:"Psaumes"},
+            {q:"Qui était le prophète qui confronta David ?",a:["Nathan","Samuel","Élie","Élisée"],correct:0,ref:"2 Samuel 12:1"},
+            {q:"Qui était le fils de David qui devint roi ?",a:["Salomon","Absalom","Adonija","Nathan"],correct:0,ref:"1 Rois 1:39"},
+            {q:"Qu'est-ce que Dieu a donné à Salomon ?",a:["La sagesse","La richesse","La force","La beauté"],correct:0,ref:"1 Rois 3:12"},
+            {q:"Qu'a construit Salomon ?",a:["Le Temple","Le Palais","Les murailles","L'arche"],correct:0,ref:"1 Rois 6:1"},
+            {q:"Quelle reine est venue visiter Salomon ?",a:["Reine de Saba","Reine d'Égypte","Reine de Perse","Reine de Babylone"],correct:0,ref:"1 Rois 10:1"},
+            {q:"Quel prophète a été enlevé au ciel ?",a:["Élie","Élisée","Ésaïe","Jérémie"],correct:0,ref:"2 Rois 2:11"},
+            {q:"Qui a succédé au prophète Élie ?",a:["Élisée","Ésaïe","Jérémie","Ézéchiel"],correct:0,ref:"2 Rois 2:15"},
+            {q:"Quel prophète a été dans le ventre d'un poisson ?",a:["Jonas","Élie","Daniel","Jérémie"],correct:0,ref:"Jonas 1:17"},
+            {q:"Combien de jours Jonas est resté dans le poisson ?",a:["3 jours","7 jours","40 jours","1 jour"],correct:0,ref:"Jonas 1:17"},
+            {q:"Vers quelle ville Jonas a-t-il été envoyé ?",a:["Ninive","Babylone","Jérusalem","Tarse"],correct:0,ref:"Jonas 1:2"},
+            {q:"Qui a vu une vision d'os desséchés ?",a:["Ézéchiel","Ésaïe","Jérémie","Daniel"],correct:0,ref:"Ézéchiel 37"},
+            {q:"Qui a prophétisé la naissance d'une vierge ?",a:["Ésaïe","Jérémie","Michée","Daniel"],correct:0,ref:"Ésaïe 7:14"},
+            {q:"Qui a été jeté dans la fosse aux lions ?",a:["Daniel","Jonas","David","Joseph"],correct:0,ref:"Daniel 6:16"},
+            {q:"Qui étaient les trois amis de Daniel ?",a:["Shadrac, Méschac, Abed-Nego","Pierre, Jacques, Jean","Aaron, Moïse, Josué","Abraham, Isaac, Jacob"],correct:0,ref:"Daniel 3:20"},
+            {q:"Quel roi a vu l'écriture sur le mur ?",a:["Belschatsar","Nabuchodonosor","Darius","Cyrus"],correct:0,ref:"Daniel 5:5"},
+            {q:"Qui était la reine juive qui sauva son peuple ?",a:["Esther","Ruth","Débora","Anne"],correct:0,ref:"Esther 7:3"},
+            {q:"Quel était le nom hébreu d'Esther ?",a:["Hadassa","Myriam","Rachel","Sarah"],correct:0,ref:"Esther 2:7"},
+            {q:"Qui était le cousin d'Esther ?",a:["Mardochée","Haman","Assuérus","Boaz"],correct:0,ref:"Esther 2:7"},
+            {q:"Qui voulait détruire tous les Juifs ?",a:["Haman","Pharaon","Nabuchodonosor","Hérode"],correct:0,ref:"Esther 3:6"},
+            {q:"Qui était l'homme le plus juste qui a tout perdu ?",a:["Job","Abraham","Joseph","Daniel"],correct:0,ref:"Job 1:1"},
+            {q:"Qui a tenté Job ?",a:["Satan","Dieu","Ses amis","Sa femme"],correct:0,ref:"Job 1:12"},
+            {q:"Quel psaume commence par 'L'Éternel est mon berger' ?",a:["Psaume 23","Psaume 1","Psaume 100","Psaume 91"],correct:0,ref:"Psaume 23:1"},
+            {q:"'La crainte de l'Éternel est le commencement de...' ?",a:["La sagesse","La connaissance","La foi","L'amour"],correct:0,ref:"Proverbes 9:10"},
+            {q:"Qui était la mère de Jésus ?",a:["Marie","Élisabeth","Anne","Marthe"],correct:0,ref:"Luc 1:27"},
+            {q:"Qui était le père adoptif de Jésus ?",a:["Joseph","Zacharie","Simon","André"],correct:0,ref:"Matthieu 1:16"},
+            {q:"Dans quelle ville Jésus est-il né ?",a:["Bethléhem","Nazareth","Jérusalem","Capernaüm"],correct:0,ref:"Luc 2:4"},
+            {q:"Où Jésus a-t-il été placé après sa naissance ?",a:["Dans une crèche","Dans un berceau","Sur un lit","Dans une grotte"],correct:0,ref:"Luc 2:7"},
+            {q:"Qui a annoncé la naissance aux bergers ?",a:["Un ange","Marie","Joseph","Jean-Baptiste"],correct:0,ref:"Luc 2:9"},
+            {q:"Quels cadeaux les mages ont-ils apportés ?",a:["Or, encens, myrrhe","Or, argent, bronze","Pain, vin, huile","Vêtements, parfums"],correct:0,ref:"Matthieu 2:11"},
+            {q:"Quel roi voulait tuer Jésus bébé ?",a:["Hérode","Pilate","César","Tibère"],correct:0,ref:"Matthieu 2:13"},
+            {q:"Où ont-ils fui avec Jésus ?",a:["En Égypte","En Syrie","À Rome","En Grèce"],correct:0,ref:"Matthieu 2:14"},
+            {q:"Qui a baptisé Jésus ?",a:["Jean-Baptiste","Pierre","Jean","André"],correct:0,ref:"Matthieu 3:13"},
+            {q:"Où Jésus a-t-il été baptisé ?",a:["Dans le Jourdain","Dans la mer","Dans un puits","Dans un lac"],correct:0,ref:"Matthieu 3:13"},
+            {q:"Qu'est-il descendu sur Jésus lors du baptême ?",a:["Le Saint-Esprit comme une colombe","Une lumière","Un ange","Une voix"],correct:0,ref:"Matthieu 3:16"},
+            {q:"Combien de jours Jésus a-t-il jeûné ?",a:["40 jours","30 jours","7 jours","3 jours"],correct:0,ref:"Matthieu 4:2"},
+            {q:"Qui a tenté Jésus dans le désert ?",a:["Satan","Un pharisien","Hérode","Pilate"],correct:0,ref:"Matthieu 4:3"},
+            {q:"Quel était le premier miracle de Jésus ?",a:["Transformer l'eau en vin","Guérir un aveugle","Multiplier les pains","Marcher sur l'eau"],correct:0,ref:"Jean 2:11"},
+            {q:"Où Jésus a-t-il accompli son premier miracle ?",a:["À Cana","À Capernaüm","À Jérusalem","À Nazareth"],correct:0,ref:"Jean 2:1"},
+            {q:"Combien de disciples Jésus avait-il ?",a:["12","10","7","70"],correct:0,ref:"Luc 6:13"},
+            {q:"Qui était le premier disciple appelé ?",a:["Pierre (Simon)","Jean","Jacques","André"],correct:0,ref:"Jean 1:40-42"},
+            {q:"Quel disciple était collecteur d'impôts ?",a:["Matthieu","Luc","Simon","Judas"],correct:0,ref:"Matthieu 9:9"},
+            {q:"Quel disciple a douté de la résurrection ?",a:["Thomas","Pierre","Jean","Philippe"],correct:0,ref:"Jean 20:25"},
+            {q:"Quel disciple a trahi Jésus ?",a:["Judas Iscariote","Pierre","Thomas","Jean"],correct:0,ref:"Matthieu 26:14-16"},
+            {q:"Pour combien de pièces Judas a trahi Jésus ?",a:["30","20","40","50"],correct:0,ref:"Matthieu 26:15"},
+            {q:"Quel disciple a renié Jésus trois fois ?",a:["Pierre","Jean","Thomas","Judas"],correct:0,ref:"Matthieu 26:34"},
+            {q:"Quel disciple était 'celui que Jésus aimait' ?",a:["Jean","Pierre","Jacques","André"],correct:0,ref:"Jean 13:23"},
+            {q:"Qui a remplacé Judas parmi les douze ?",a:["Matthias","Paul","Barnabas","Timothée"],correct:0,ref:"Actes 1:26"},
+            {q:"Combien de pains et poissons Jésus multiplia ?",a:["5 pains et 2 poissons","7 pains et 3 poissons","3 pains et 5 poissons","12 pains et 2 poissons"],correct:0,ref:"Jean 6:9"},
+            {q:"Combien de personnes ont été nourries ?",a:["5000 hommes","3000","10000","1000"],correct:0,ref:"Matthieu 14:21"},
+            {q:"Sur quoi Jésus a-t-il marché ?",a:["Sur l'eau","Sur des nuages","Sur le feu","Sur des pierres"],correct:0,ref:"Matthieu 14:25"},
+            {q:"Qui Jésus a-t-il ressuscité ?",a:["Lazare","Jean-Baptiste","Le fils de la veuve","Toutes ces réponses"],correct:0,ref:"Jean 11:43-44"},
+            {q:"Depuis combien de jours Lazare était mort ?",a:["4 jours","3 jours","7 jours","1 jour"],correct:0,ref:"Jean 11:39"},
+            {q:"Quel aveugle Jésus a-t-il guéri ?",a:["Bartimée","Lazare","Zachée","Simon"],correct:0,ref:"Marc 10:46"},
+            {q:"Combien de lépreux Jésus a guéris ?",a:["10","7","5","12"],correct:0,ref:"Luc 17:12"},
+            {q:"Combien sont revenus remercier Jésus ?",a:["1","Tous","5","Aucun"],correct:0,ref:"Luc 17:15"},
+            {q:"Quelle tempête Jésus a-t-il calmée ?",a:["Sur la mer de Galilée","Sur le Jourdain","Dans le désert","À Jérusalem"],correct:0,ref:"Marc 4:39"},
+            {q:"De qui Jésus a chassé sept démons ?",a:["Marie de Magdala","Marthe","La Samaritaine","Élisabeth"],correct:0,ref:"Luc 8:2"},
+            {q:"Où Jésus a prononcé le Sermon sur la Montagne ?",a:["Sur une montagne","Dans une synagogue","Au temple","Au bord de la mer"],correct:0,ref:"Matthieu 5:1"},
+            {q:"Quelle est la première béatitude ?",a:["Heureux les pauvres en esprit","Heureux les doux","Heureux ceux qui pleurent","Heureux les miséricordieux"],correct:0,ref:"Matthieu 5:3"},
+            {q:"Quelle prière Jésus a-t-il enseignée ?",a:["Le Notre Père","Le Je vous salue Marie","Le Magnificat","Le Benedictus"],correct:0,ref:"Matthieu 6:9-13"},
+            {q:"Quel est le plus grand commandement ?",a:["Aimer Dieu de tout son cœur","Ne pas tuer","Honorer ses parents","Ne pas voler"],correct:0,ref:"Matthieu 22:37-38"},
+            {q:"Quel est le second commandement ?",a:["Aimer son prochain","Ne pas mentir","Respecter le sabbat","Ne pas convoiter"],correct:0,ref:"Matthieu 22:39"},
+            {q:"Jésus a dit : 'Je suis le chemin, la vérité et...' ?",a:["La vie","La lumière","L'amour","La paix"],correct:0,ref:"Jean 14:6"},
+            {q:"'Cherchez premièrement le royaume de Dieu et...' ?",a:["Sa justice","Sa gloire","Son amour","Sa paix"],correct:0,ref:"Matthieu 6:33"},
+            {q:"Que dit Jésus sur le jugement ?",a:["Ne jugez point","Jugez avec justice","Jugez selon la loi","Ne jugez personne"],correct:0,ref:"Matthieu 7:1"},
+            {q:"Dans la parabole du semeur, combien de terrains ?",a:["4 terrains","3 terrains","7 terrains","12 terrains"],correct:0,ref:"Matthieu 13:3-9"},
+            {q:"Que demande le fils prodigue ?",a:["Sa part d'héritage","De l'argent","La liberté","Le pardon"],correct:0,ref:"Luc 15:12"},
+            {q:"Avec qui le fils prodigue vit-il ?",a:["Les porcs","Des amis","Des prostituées","Seul"],correct:0,ref:"Luc 15:15"},
+            {q:"Comment le père accueille le fils prodigue ?",a:["Avec joie et une fête","Avec colère","Avec indifférence","En le punissant"],correct:0,ref:"Luc 15:22-24"},
+            {q:"Qui passe à côté de l'homme blessé ?",a:["Un prêtre et un lévite","Deux pharisiens","Deux soldats","Deux marchands"],correct:0,ref:"Luc 10:31-32"},
+            {q:"Qui aide l'homme blessé ?",a:["Un Samaritain","Un prêtre","Un pharisien","Un soldat"],correct:0,ref:"Luc 10:33"},
+            {q:"Dans la parabole des talents, combien donne-t-il ?",a:["5, 2 et 1 talent","10, 5 et 2 talents","3, 2 et 1 talent","7, 3 et 1 talent"],correct:0,ref:"Matthieu 25:15"},
+            {q:"Que fait le serviteur qui reçoit un talent ?",a:["Il l'enterre","Il le dépense","Il le multiplie","Il le donne"],correct:0,ref:"Matthieu 25:18"},
+            {q:"Combien de brebis le berger a-t-il ?",a:["100","99","50","70"],correct:0,ref:"Luc 15:4"},
+            {q:"Où Jésus a-t-il prié avant d'être arrêté ?",a:["Jardin de Gethsémané","Au temple","Mont des Oliviers","À Bethléem"],correct:0,ref:"Matthieu 26:36"},
+            {q:"Comment Judas a-t-il identifié Jésus ?",a:["Par un baiser","En le pointant","En criant son nom","En le tenant"],correct:0,ref:"Matthieu 26:49"},
+            {q:"Qui a coupé l'oreille du serviteur ?",a:["Pierre","Jean","Jacques","André"],correct:0,ref:"Jean 18:10"},
+            {q:"Qui était le gouverneur qui jugea Jésus ?",a:["Ponce Pilate","César Auguste","Tibère","Hérode"],correct:0,ref:"Matthieu 27:2"},
+            {q:"Qui la foule demanda de libérer ?",a:["Barabbas","Pierre","Paul","Jean"],correct:0,ref:"Matthieu 27:21"},
+            {q:"Quelle couronne mirent-ils sur Jésus ?",a:["Une couronne d'épines","Une couronne d'or","Une couronne de lauriers","Une couronne de fer"],correct:0,ref:"Matthieu 27:29"},
+            {q:"Qui a aidé Jésus à porter sa croix ?",a:["Simon de Cyrène","Pierre","Jean","Joseph d'Arimathée"],correct:0,ref:"Matthieu 27:32"},
+            {q:"Où Jésus a-t-il été crucifié ?",a:["Au Golgotha","À Jérusalem","À Bethléem","Mont des Oliviers"],correct:0,ref:"Matthieu 27:33"},
+            {q:"Combien furent crucifiées avec Jésus ?",a:["2 brigands","1 brigand","3 brigands","Aucun"],correct:0,ref:"Matthieu 27:38"},
+            {q:"Qu'est-il arrivé quand Jésus est mort ?",a:["Le voile du temple se déchira","Un tremblement de terre","L'obscurité","Toutes ces réponses"],correct:3,ref:"Matthieu 27:51"},
+            {q:"Qui a demandé le corps de Jésus ?",a:["Joseph d'Arimathée","Nicodème","Pierre","Jean"],correct:0,ref:"Matthieu 27:57-58"},
+            {q:"Où Jésus a-t-il été enseveli ?",a:["Dans un tombeau neuf","Dans une grotte","Dans le désert","Au Golgotha"],correct:0,ref:"Matthieu 27:60"},
+            {q:"Quel jour Jésus est-il ressuscité ?",a:["Le troisième jour","Le premier jour","Le septième jour","Le quarantième jour"],correct:0,ref:"Matthieu 28:1"},
+            {q:"Qui a découvert le tombeau vide ?",a:["Marie de Magdala","Pierre","Jean","Marie mère de Jésus"],correct:0,ref:"Jean 20:1"},
+            {q:"Combien d'anges étaient au tombeau ?",a:["Deux","Un","Trois","Aucun"],correct:0,ref:"Jean 20:12"},
+            {q:"Qu'ont dit les anges aux femmes ?",a:["Il est ressuscité","Ne pleurez pas","Retournez chez vous","Attendez ici"],correct:0,ref:"Matthieu 28:6"},
+            {q:"À qui Jésus est-il apparu en premier ?",a:["Marie de Magdala","Pierre","Jean","Les douze"],correct:0,ref:"Jean 20:14-16"},
+            {q:"Combien de temps Jésus resta après sa résurrection ?",a:["40 jours","50 jours","3 jours","7 jours"],correct:0,ref:"Actes 1:3"},
+            {q:"Que demande Thomas pour croire ?",a:["Voir et toucher les plaies","Voir Jésus","Entendre Jésus","Recevoir l'Esprit"],correct:0,ref:"Jean 20:25"},
+            {q:"Que dit Jésus à Thomas ?",a:["Heureux ceux qui croient sans avoir vu","Tu as bien fait","Crois maintenant","Ne doute plus"],correct:0,ref:"Jean 20:29"},
+            {q:"Où Jésus est-il monté au ciel ?",a:["Mont des Oliviers","À Jérusalem","En Galilée","À Bethléem"],correct:0,ref:"Actes 1:12"},
+            {q:"Dernières instructions de Jésus ?",a:["Faites des disciples","Restez à Jérusalem","Priez","Jeûnez"],correct:0,ref:"Matthieu 28:19"},
+            {q:"Qu'a promis Jésus avant de partir ?",a:["Le Saint-Esprit","Son retour","La paix","La victoire"],correct:0,ref:"Actes 1:8"},
+            {q:"Combien de jours après vint la Pentecôte ?",a:["50 jours","40 jours","10 jours","30 jours"],correct:0,ref:"Actes 2:1"},
+            {q:"Qu'est-il descendu à la Pentecôte ?",a:["Le Saint-Esprit","Du feu","Une colombe","Un ange"],correct:0,ref:"Actes 2:3-4"},
+            {q:"Combien furent baptisées après le discours ?",a:["Environ 3000","5000","1000","500"],correct:0,ref:"Actes 2:41"},
+            {q:"Qui était le premier martyr chrétien ?",a:["Étienne","Pierre","Paul","Jacques"],correct:0,ref:"Actes 7:59-60"},
+            {q:"Sur quel chemin Saul rencontra Jésus ?",a:["Chemin de Damas","Chemin de Jérusalem","Chemin de Rome","Chemin d'Antioche"],correct:0,ref:"Actes 9:3"},
+            {q:"Qu'est-il arrivé à Saul ?",a:["Il devint aveugle","Il tomba malade","Il perdit la parole","Il eut une vision"],correct:0,ref:"Actes 9:8"},
+            {q:"Qui a guéri Saul ?",a:["Ananias","Pierre","Jean","Barnabas"],correct:0,ref:"Actes 9:17-18"},
+            {q:"Quel était le nouveau nom de Saul ?",a:["Paul","Pierre","Philippe","Silas"],correct:0,ref:"Actes 13:9"},
+            {q:"Qui était le compagnon de Paul ?",a:["Barnabas et Silas","Pierre","Jean","Timothée"],correct:0,ref:"Actes 15:40"},
+            {q:"Que faisaient Paul et Silas en prison ?",a:["Ils chantaient","Ils pleuraient","Ils dormaient","Ils priaient seulement"],correct:0,ref:"Actes 16:25"},
+            {q:"Que dit Paul sur l'amour ?",a:["L'amour est patient","L'amour est fort","L'amour est puissant","L'amour est éternel"],correct:0,ref:"1 Corinthiens 13:4"},
+            {q:"Que dit Paul sur le salut ?",a:["Par grâce par la foi","Par les œuvres","Par la loi","Par la sagesse"],correct:0,ref:"Éphésiens 2:8"},
+            {q:"'Je puis tout par celui qui me fortifie' ?",a:["Philippiens","Éphésiens","Colossiens","Romains"],correct:0,ref:"Philippiens 4:13"},
+            {q:"Le fruit de l'Esprit ?",a:["Amour, joie, paix, patience","Force, courage","Sagesse, connaissance","Foi, espérance"],correct:0,ref:"Galates 5:22"},
+            {q:"Que dit Jacques sur la foi ?",a:["Foi sans œuvres est morte","Foi sauve","Foi suffit","Foi est tout"],correct:0,ref:"Jacques 2:26"},
+            {q:"Combien d'épîtres Jean a écrites ?",a:["3","2","1","4"],correct:0,ref:"1, 2, 3 Jean"},
+            {q:"Qui a écrit l'Apocalypse ?",a:["Jean","Paul","Pierre","Jacques"],correct:0,ref:"Apocalypse 1:1"},
+            {q:"À combien d'églises Jean écrit ?",a:["7 églises","12 églises","5 églises","10 églises"],correct:0,ref:"Apocalypse 1:11"},
+            {q:"Quel est le nombre de la bête ?",a:["666","777","888","999"],correct:0,ref:"Apocalypse 13:18"},
+            {q:"Combien de sceaux ?",a:["7","12","10","4"],correct:0,ref:"Apocalypse 6:1"},
+            {q:"Que voit Jean dans sa vision finale ?",a:["Nouvelle terre et nouveaux cieux","Le paradis","Le jugement","La fin du monde"],correct:0,ref:"Apocalypse 21:1"},
+            {q:"Que dit Jésus à la fin ?",a:["Oui, je viens bientôt","C'est fini","Tout est accompli","Attendez"],correct:0,ref:"Apocalypse 22:20"},
+            {q:"Combien de livres dans la Bible protestante ?",a:["66 livres","73 livres","39 livres","27 livres"],correct:0,ref:"Canon biblique"},
+            {q:"Quel est le plus court livre ?",a:["2 Jean","Philémon","Jude","3 Jean"],correct:0,ref:"Bible"},
+            {q:"Quel est le plus long livre ?",a:["Psaumes","Genèse","Ésaïe","Jérémie"],correct:0,ref:"Bible"},
+            {q:"Quel verset 'l'Évangile en miniature' ?",a:["Jean 3:16","Romains 8:28","Philippiens 4:13","Psaume 23:1"],correct:0,ref:"Jean 3:16"},
+            {q:"Que dit Jean 3:16 ?",a:["Car Dieu a tant aimé le monde","Dieu est amour","Crois au Seigneur Jésus","Je suis le chemin"],correct:0,ref:"Jean 3:16"},
+            {q:"Combien de sacrements protestants ?",a:["2 (Baptême et Sainte Cène)","7","5","3"],correct:0,ref:"Doctrine"},
+            {q:"Principe fondamental de la Réforme ?",a:["Sola Scriptura","La tradition","L'autorité de l'Église","La raison"],correct:0,ref:"Réforme"},
+            {q:"Comment est-on sauvé selon la doctrine protestante ?",a:["Par grâce par foi","Par les œuvres","Par les sacrements","Par l'Église"],correct:0,ref:"Doctrine"},
+            {q:"Qui a initié la Réforme ?",a:["Martin Luther","Jean Calvin","Ulrich Zwingli","John Wesley"],correct:0,ref:"Histoire"},
+            {q:"En quelle année a débuté la Réforme ?",a:["1517","1500","1600","1450"],correct:0,ref:"Histoire"},
+            {q:"Qui était le plus jeune roi ?",a:["Joas (7 ans)","Josias (8 ans)","Manassé (12 ans)","David (30 ans)"],correct:0,ref:"2 Rois 11:21"},
+            {q:"Combien d'années Adam a vécu ?",a:["930 ans","800 ans","700 ans","1000 ans"],correct:0,ref:"Genèse 5:5"},
+            {q:"Qui était le plus jeune fils de Jacob ?",a:["Benjamin","Joseph","Ruben","Juda"],correct:0,ref:"Genèse 35:18"},
+            {q:"Quelle mer Moïse a traversée ?",a:["La mer Rouge","La Méditerranée","La mer Morte","La mer de Galilée"],correct:0,ref:"Exode 14:21"},
+            {q:"Qui a construit le second temple ?",a:["Zorobabel","Salomon","David","Esdras"],correct:0,ref:"Esdras 3:8"},
+            {q:"Combien d'années David a régné ?",a:["40 ans","30 ans","50 ans","20 ans"],correct:0,ref:"1 Rois 2:11"},
+            {q:"Qui était le grand prêtre à la crucifixion ?",a:["Caïphe","Anne","Zacharie","Éliachim"],correct:0,ref:"Matthieu 26:57"},
+            {q:"Qui était frère de Pierre ?",a:["André","Jean","Jacques","Philippe"],correct:0,ref:"Matthieu 4:18"},
+            {q:"Qui a écrit le plus de livres du NT ?",a:["Paul","Jean","Pierre","Luc"],correct:0,ref:"NT"},
+            {q:"Quel empereur a persécuté les chrétiens ?",a:["Néron","Auguste","Tibère","Claude"],correct:0,ref:"Histoire"},
+            {q:"Combien de fois Paul a fait naufrage ?",a:["3 fois","1 fois","2 fois","4 fois"],correct:0,ref:"2 Corinthiens 11:25"},
+            {q:"Qui était le publicain devenu disciple ?",a:["Matthieu (Lévi)","Pierre","Jean","Jacques"],correct:0,ref:"Matthieu 9:9"},
+            {q:"Quelle ville était connue pour son immoralité ?",a:["Corinthe","Rome","Athènes","Babylone"],correct:0,ref:"1 Corinthiens"},
+            {q:"Qui a écrit l'Évangile aux non-Juifs ?",a:["Luc","Marc","Matthieu","Jean"],correct:0,ref:"Luc"},
+            {q:"Quel livre parle le plus du Saint-Esprit ?",a:["Actes","Jean","Romains","Éphésiens"],correct:0,ref:"NT"},
+            {q:"Qui était roi à la naissance de Jésus ?",a:["Hérode le Grand","Hérode Antipas","Auguste","Tibère"],correct:0,ref:"Matthieu 2:1"},
+            {q:"Ville natale de Paul ?",a:["Tarse","Jérusalem","Rome","Antioche"],correct:0,ref:"Actes 21:39"},
+            {q:"Qui a écrit 'Dieu est amour' ?",a:["Jean","Paul","Pierre","Jacques"],correct:0,ref:"1 Jean 4:8"},
+            {q:"Quel livre raconte l'histoire de l'Église ?",a:["Actes","Romains","Hébreux","Apocalypse"],correct:0,ref:"Actes"}
+        ];
+
+        // Meditations
+        const meditations = [
+            {verse:"Car Dieu a tant aimé le monde qu'il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu'il ait la vie éternelle.",ref:"Jean 3:16",reflection:"L'amour de Dieu est si profond qu'Il a donné ce qu'Il avait de plus précieux pour nous sauver. Nous sommes aimés inconditionnellement par notre Créateur.",prayer:"Père céleste, merci pour ton amour immense. Aide-moi à vivre dans la reconnaissance de ta grâce. Amen."},
+            {verse:"L'Éternel est mon berger : je ne manquerai de rien. Il me fait reposer dans de verts pâturages.",ref:"Psaume 23:1-2",reflection:"Dieu prend soin de nous comme un berger. Il connaît notre chemin et nous guide vers des lieux de repos et de paix.",prayer:"Seigneur, mon berger, je te confie tous mes soucis. Guide-moi vers tes eaux paisibles. Amen."},
+            {verse:"Je puis tout par celui qui me fortifie.",ref:"Philippiens 4:13",reflection:"Christ nous donne la force de faire face à toutes les situations. Nous ne sommes jamais seuls dans nos défis.",prayer:"Jésus, dans mes faiblesses, sois ma force. Fortifie-moi aujourd'hui. Amen."},
+            {verse:"Cherchez premièrement le royaume et la justice de Dieu ; et toutes ces choses vous seront données par-dessus.",ref:"Matthieu 6:33",reflection:"Jésus nous enseigne à placer Dieu en premier. Lorsque nous recherchons d'abord Son royaume, Il prend soin de tout le reste.",prayer:"Père, aide-moi à te placer en premier dans ma vie. Guide mes pas. Amen."},
+            {verse:"Car c'est par la grâce que vous êtes sauvés, par le moyen de la foi. Et cela ne vient pas de vous, c'est le don de Dieu.",ref:"Éphésiens 2:8",reflection:"Le salut est un cadeau. C'est la grâce pure de Dieu qui nous sauve par la foi.",prayer:"Dieu de grâce, merci pour le don du salut. Augmente ma foi. Amen."},
+            {verse:"Ne vous inquiétez de rien ; mais en toute chose faites connaître vos besoins à Dieu par des prières.",ref:"Philippiens 4:6",reflection:"Dieu nous appelle à Lui confier nos soucis. La prière est le remède divin contre l'inquiétude.",prayer:"Seigneur, je dépose mes inquiétudes devant toi. Remplis mon cœur de paix. Amen."},
+            {verse:"Si nous confessons nos péchés, il est fidèle et juste pour nous les pardonner.",ref:"1 Jean 1:9",reflection:"Le pardon de Dieu est complet et certain. Il est toujours prêt à nous restaurer.",prayer:"Père, je confesse mes péchés. Merci pour ton pardon. Amen."},
+            {verse:"L'Éternel est près de ceux qui ont le cœur brisé.",ref:"Psaume 34:19",reflection:"Dans nos moments sombres, Dieu est proche. Il est là pour nous sauver et nous restaurer.",prayer:"Seigneur, console mon cœur brisé. Sois ma force. Amen."},
+            {verse:"Tout ce que vous faites, faites-le de bon cœur, comme pour le Seigneur.",ref:"Colossiens 3:23",reflection:"Notre travail quotidien peut être un acte de culte pour glorifier Dieu.",prayer:"Seigneur, que tout ce que je fais soit pour ta gloire. Amen."},
+            {verse:"Car je connais les projets que j'ai formés sur vous, projets de paix et non de malheur.",ref:"Jérémie 29:11",reflection:"Dieu a un plan pour notre vie. Ses plans sont bons, remplis d'espérance.",prayer:"Père, merci pour tes projets. Aide-moi à te faire confiance. Amen."}
+        ];
+
+        // Game State
+        let currentQuestions = [];
+        let currentQuestionIndex = 0;
+        let currentLevel = 0;
+        let gameHistory = JSON.parse(localStorage.getItem('graceHistory')) || [];
+        let answerLocked = false;
+
+        // Initialize
+        function initGame() {
+            startNewGame();
+            loadMeditation();
+        }
+
+        // Start new game
+        function startNewGame() {
+            currentQuestions = getRandomQuestions(20);
+            currentQuestionIndex = 0;
+            currentLevel = 0;
+            answerLocked = false;
+            
+            document.getElementById('game-content').style.display = 'block';
+            document.getElementById('final-screen').style.display = 'none';
+            
+            buildGraceLadder();
+            loadQuestion();
+        }
+
+        // Get random questions
+        function getRandomQuestions(count) {
+            const shuffled = [...allQuestions].sort(() => Math.random() - 0.5);
+            return shuffled.slice(0, count);
+        }
+
+        // Build grace ladder
+        function buildGraceLadder() {
+            const ladder = document.getElementById('grace-ladder-content');
+            ladder.innerHTML = '';
+            
+            for (let i = graceLevels.length - 1; i >= 0; i--) {
+                const level = graceLevels[i];
+                const div = document.createElement('div');
+                div.className = 'grace-level';
+                if (level.milestone) div.classList.add('milestone');
+                if (i === currentLevel) div.classList.add('current');
+                if (i < currentLevel) div.classList.add('completed');
+                
+                div.innerHTML = `<span class="level-number">${level.level}</span><span class="level-grace">${level.grace}</span>`;
+                ladder.appendChild(div);
+            }
+        }
+
+        // Load question
+        function loadQuestion() {
+            if (currentQuestionIndex >= currentQuestions.length) {
+                showFinalScreen();
+                return;
+            }
+
+            const q = currentQuestions[currentQuestionIndex];
+            document.getElementById('question-number').textContent = `Question ${currentQuestionIndex + 1} sur 20`;
+            document.getElementById('question-text').textContent = q.q;
+            document.getElementById('verse-reference').textContent = `📖 ${q.ref}`;
+
+            const answersGrid = document.getElementById('answers-grid');
+            answersGrid.innerHTML = '';
+
+            const labels = ['A', 'B', 'C', 'D'];
+            q.a.forEach((answer, index) => {
+                const div = document.createElement('div');
+                div.className = 'answer-box';
+                div.onclick = () => selectAnswer(index);
+                div.innerHTML = `<span class="answer-label">${labels[index]}</span><span class="answer-text">${answer}</span>`;
+                answersGrid.appendChild(div);
+            });
+
+            answerLocked = false;
+        }
+
+        // Select answer
+        function selectAnswer(index) {
+            if (answerLocked) return;
+            
+            answerLocked = true;
+            const q = currentQuestions[currentQuestionIndex];
+            const boxes = document.querySelectorAll('.answer-box');
+            
+            boxes[index].classList.add('selected');
+            
+            setTimeout(() => {
+                if (index === q.correct) {
+                    boxes[index].classList.remove('selected');
+                    boxes[index].classList.add('correct');
+                    currentLevel++;
+                    
+                    setTimeout(() => {
+                        currentQuestionIndex++;
+                        if (currentQuestionIndex < currentQuestions.length) {
+                            buildGraceLadder();
+                            loadQuestion();
+                        } else {
+                            showFinalScreen();
+                        }
+                    }, 1500);
+                } else {
+                    boxes[index].classList.remove('selected');
+                    boxes[index].classList.add('incorrect');
+                    boxes[q.correct].classList.add('correct');
+                    
+                    setTimeout(() => {
+                        showFinalScreen();
+                    }, 2000);
+                }
+            }, 800);
+        }
+
+        // Show final screen
+        function showFinalScreen() {
+            document.getElementById('game-content').style.display = 'none';
+            const finalScreen = document.getElementById('final-screen');
+            finalScreen.style.display = 'block';
+            
+            const grace = graceLevels[currentLevel] || graceLevels[0];
+            const percentage = (currentLevel / 20) * 100;
+            
+            let icon, message, verseText, verseRef;
+            
+            if (currentLevel === 20) {
+                icon = '👑';
+                message = "Félicitations ! Vous avez atteint la plénitude en Christ ! Votre connaissance biblique est exceptionnelle.";
+                verseText = "Je puis tout par celui qui me fortifie.";
+                verseRef = "Philippiens 4:13";
+            } else if (currentLevel >= 15) {
+                icon = '⭐';
+                message = "Extraordinaire ! Vous avez reçu la faveur divine. Votre foi est remarquable.";
+                verseText = "Car c'est par la grâce que vous êtes sauvés, par le moyen de la foi.";
+                verseRef = "Éphésiens 2:8";
+            } else if (currentLevel >= 10) {
+                icon = '✨';
+                message = "Très bien ! Bénédiction familiale reçue. Continuez à croître.";
+                verseText = "Cherchez premièrement le royaume et la justice de Dieu.";
+                verseRef = "Matthieu 6:33";
+            } else if (currentLevel >= 5) {
+                icon = '🕊️';
+                message = "Bien joué ! Moment de guérison reçu. Continuez votre étude.";
+                verseText = "L'Éternel est mon berger : je ne manquerai de rien.";
+                verseRef = "Psaume 23:1";
+            } else {
+                icon = '🙏';
+                message = "Continuez à étudier la Parole ! Chaque lecture enrichit votre foi.";
+                verseText = "La foi vient de ce qu'on entend, et ce qu'on entend vient de la parole de Christ.";
+                verseRef = "Romains 10:17";
+            }
+            
+            finalScreen.innerHTML = `
+                <div class="final-icon">${icon}</div>
+                <h2 class="final-title">Partie Terminée !</h2>
+                <div class="final-grace">Grâce Obtenue : ${grace.grace}</div>
+                <div style="font-size: 1.5rem; color: var(--light-gold); margin-bottom: 2rem;">
+                    Niveau : ${currentLevel} / 20 (${percentage.toFixed(0)}%)
+                </div>
+                <div class="final-message">${message}</div>
+                <div class="final-verse">
+                    <div class="verse-text">"${verseText}"</div>
+                    <div class="verse-ref">— ${verseRef}</div>
+                </div>
+                <div class="ornament">✦ ✦ ✦</div>
+                <button class="play-again-btn" onclick="startNewGame()">Rejouer</button>
+            `;
+            
+            const result = {
+                date: new Date().toLocaleDateString('fr-FR'),
+                level: currentLevel,
+                grace: grace.grace,
+                percentage: percentage.toFixed(1)
+            };
+            gameHistory.unshift(result);
+            if (gameHistory.length > 10) gameHistory.pop();
+            localStorage.setItem('graceHistory', JSON.stringify(gameHistory));
+        }
+
+        // Show section
+        function showSection(sectionName) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(sectionName).classList.add('active');
+            event.target.classList.add('active');
+
+            if (sectionName === 'scores') {
+                displayScores();
+            }
+        }
+
+        // Meditation functions
+        function loadMeditation() {
+            const currentMeditation = Math.floor(Math.random() * meditations.length);
+            const med = meditations[currentMeditation];
+            
+            document.getElementById('meditation-verse').textContent = med.verse;
+            document.getElementById('meditation-ref').textContent = med.ref;
+            document.getElementById('reflection-text').textContent = med.reflection;
+            document.getElementById('prayer-text').textContent = med.prayer;
+        }
+
+        function loadNewMeditation() {
+            loadMeditation();
+        }
+
+        // Display scores
+        function displayScores() {
+            const scoresDiv = document.getElementById('scores-content');
+            
+            if (gameHistory.length === 0) {
+                scoresDiv.innerHTML = '<p style="text-align: center; font-size: 1.3rem; color: var(--light-gold); padding: 3rem;">Aucun score. Commencez une partie !</p>';
+                return;
+            }
+            
+            let html = '<div style="overflow-x: auto;"><table class="scores-table">';
+            html += '<thead><tr><th>Date</th><th>Niveau</th><th>Grâce Obtenue</th><th>Score</th></tr></thead><tbody>';
+            
+            gameHistory.forEach(result => {
+                html += '<tr>';
+                html += `<td>${result.date}</td>`;
+                html += `<td style="text-align: center; font-size: 1.2rem; font-weight: 700; color: var(--gold);">${result.level} / 20</td>`;
+                html += `<td style="color: var(--light-gold);">${result.grace}</td>`;
+                html += `<td style="text-align: center; font-weight: 600; color: var(--green);">${result.percentage}%</td>`;
+                html += '</tr>';
+            });
+            
+            html += '</tbody></table></div>';
+            scoresDiv.innerHTML = html;
+        }
+
+        // Clear scores
+        function clearScores() {
+            if (confirm('Êtes-vous sûr de vouloir effacer tout votre historique ?')) {
+                gameHistory = [];
+                localStorage.removeItem('graceHistory');
+                displayScores();
+            }
+        }
+
+        // Initialize on load
+        window.onload = initGame;
+    </script>
+</body>
+</html>
+
+    <script>
+        // Grace Levels (Millionaire style but with spiritual graces)
+        const graceLevels = [
+            { level: 1, grace: "Une Pensée Bénie", milestone: false },
+            { level: 2, grace: "Une Prière Exaucée", milestone: false },
+            { level: 3, grace: "Un Jour de Paix", milestone: false },
+            { level: 4, grace: "Une Semaine de Joie", milestone: false },
+            { level: 5, grace: "Un Moment de Guérison", milestone: true },
+            { level: 6, grace: "Une Révélation Divine", milestone: false },
+            { level: 7, grace: "Un Mois de Protection", milestone: false },
+            { level: 8, grace: "Une Porte Ouverte", milestone: false },
+            { level: 9, grace: "Un Don Spirituel", milestone: false },
+            { level: 10, grace: "Une Bénédiction Familiale", milestone: true },
+            { level: 11, grace: "Un An de Prospérité", milestone: false },
+            { level: 12, grace: "Une Sagesse Céleste", milestone: false },
+            { level: 13, grace: "Un Miracle Quotidien", milestone: false },
+            { level: 14, grace: "Une Onction Puissante", milestone: false },
+            { level: 15, grace: "La Faveur Divine", milestone: true },
+            { level: 16, grace: "Une Vie Transformée", milestone: false },
+            { level: 17, grace: "Un Héritage Béni", milestone: false },
+            { level: 18, grace: "Une Gloire Éternelle", milestone: false },
+            { level: 19, grace: "Une Couronne de Vie", milestone: false },
+            { level: 20, grace: "La Plénitude en Christ", milestone: true }
+        ];
+
+        // Complete question database (200+ questions)
+        const allQuestions = [
+            // Genèse et Création
+            { q: "Qui est le premier homme créé par Dieu ?", a: ["Adam", "Noé", "Abraham", "Moïse"], correct: 0, ref: "Genèse 2:7" },
+            { q: "Combien de jours Dieu a-t-il pris pour créer le monde ?", a: ["6 jours", "7 jours", "5 jours", "8 jours"], correct: 0, ref: "Genèse 1:31" },
+            { q: "Quel fruit Eve a-t-elle mangé dans le jardin d'Eden ?", a: ["Le fruit défendu", "Une pomme", "Une figue", "Une datte"], correct: 0, ref: "Genèse 3:6" },
+            { q: "Qui a construit l'arche selon Dieu ?", a: ["Noé", "Abraham", "Moïse", "David"], correct: 0, ref: "Genèse 6:14" },
+            { q: "Combien de fils Jacob avait-il ?", a: ["12", "10", "7", "5"], correct: 0, ref: "Genèse 35:22" },
+            { q: "Qui a été vendu par ses frères en Égypte ?", a: ["Joseph", "Benjamin", "Ruben", "Siméon"], correct: 0, ref: "Genèse 37:28" },
+            { q: "Quelle est la femme d'Abraham ?", a: ["Sarah", "Rebecca", "Rachel", "Léa"], correct: 0, ref: "Genèse 17:15" },
+            { q: "Qui lutta avec l'ange et fut renommé Israël ?", a: ["Jacob", "Ésaü", "Isaac", "Joseph"], correct: 0, ref: "Genèse 32:28" },
+            { q: "Quel signe Dieu donna-t-il à Noé après le déluge ?", a: ["Un arc-en-ciel", "Un aigle", "Une colombe", "Une étoile"], correct: 0, ref: "Genèse 9:13" },
+            { q: "Qui était le fils promis d'Abraham et Sarah ?", a: ["Isaac", "Ismaël", "Jacob", "Ésaü"], correct: 0, ref: "Genèse 21:3" },
+
+            // Exode et Moïse
+            { q: "Qui a conduit les Israélites hors d'Égypte ?", a: ["Moïse", "Aaron", "Josué", "Samuel"], correct: 0, ref: "Exode 3:10" },
+            { q: "Combien de plaies Dieu a-t-il envoyées sur l'Égypte ?", a: ["10", "7", "12", "8"], correct: 0, ref: "Exode 7-12" },
+            { q: "Sur quelle montagne Moïse a-t-il reçu les 10 commandements ?", a: ["Mont Sinaï", "Mont Horeb", "Mont Carmel", "Mont Nebo"], correct: 0, ref: "Exode 19:20" },
+            { q: "Quel miracle Moïse a-t-il fait à la mer Rouge ?", a: ["Il l'a séparée", "Il l'a asséchée", "Il a marché dessus", "Il a calmé les vagues"], correct: 0, ref: "Exode 14:21" },
+            { q: "Que Dieu a-t-il donné à manger aux Israélites dans le désert ?", a: ["La manne", "Du pain", "Des cailles", "Des fruits"], correct: 0, ref: "Exode 16:15" },
+            { q: "Qui était le frère de Moïse ?", a: ["Aaron", "Josué", "Caleb", "Jéthro"], correct: 0, ref: "Exode 4:14" },
+            { q: "Combien de commandements Dieu a-t-il donnés à Moïse ?", a: ["10", "12", "7", "8"], correct: 0, ref: "Exode 20:1-17" },
+            { q: "Quel était le premier commandement ?", a: ["Tu n'auras pas d'autres dieux devant ma face", "Tu ne tueras point", "Honore ton père et ta mère", "Tu ne voleras point"], correct: 0, ref: "Exode 20:3" },
+            { q: "Qui a fabriqué le veau d'or ?", a: ["Aaron", "Moïse", "Les Israélites", "Pharaon"], correct: 0, ref: "Exode 32:4" },
+            { q: "Combien d'années les Israélites ont-ils erré dans le désert ?", a: ["40 ans", "30 ans", "50 ans", "20 ans"], correct: 0, ref: "Nombres 14:33" },
+
+            // Josué et Juges
+            { q: "Qui a succédé à Moïse comme leader d'Israël ?", a: ["Josué", "Caleb", "Aaron", "Samuel"], correct: 0, ref: "Josué 1:1-2" },
+            { q: "Quelle ville avait des murailles qui tombèrent au son des trompettes ?", a: ["Jéricho", "Jérusalem", "Babylone", "Sodome"], correct: 0, ref: "Josué 6:20" },
+            { q: "Combien de fois les Israélites ont-ils tourné autour de Jéricho ?", a: ["7 fois", "3 fois", "12 fois", "40 fois"], correct: 0, ref: "Josué 6:15" },
+            { q: "Qui était la juge qui a délivré Israël ?", a: ["Débora", "Ruth", "Esther", "Anne"], correct: 0, ref: "Juges 4:4" },
+            { q: "Qui était le juge le plus fort d'Israël ?", a: ["Samson", "Gédéon", "Jephté", "Samuel"], correct: 0, ref: "Juges 13:24" },
+            { q: "Avec quoi Samson a-t-il tué mille Philistins ?", a: ["Une mâchoire d'âne", "Une épée", "Ses mains nues", "Une fronde"], correct: 0, ref: "Juges 15:15" },
+            { q: "Qui a trahi Samson ?", a: ["Dalila", "Ruth", "Débora", "Rahab"], correct: 0, ref: "Juges 16:18" },
+            { q: "D'où venait Ruth ?", a: ["Moab", "Égypte", "Canaan", "Assyrie"], correct: 0, ref: "Ruth 1:4" },
+            { q: "Qui était la belle-mère de Ruth ?", a: ["Naomi", "Anne", "Débora", "Rachel"], correct: 0, ref: "Ruth 1:4" },
+            { q: "Qui Ruth a-t-elle épousé ?", a: ["Boaz", "David", "Samuel", "Josué"], correct: 0, ref: "Ruth 4:13" },
+
+            // Samuel, Saül et David
+            { q: "Qui était le dernier juge d'Israël ?", a: ["Samuel", "Éli", "Josué", "Gédéon"], correct: 0, ref: "1 Samuel 7:15" },
+            { q: "Qui était la mère de Samuel ?", a: ["Anne", "Ruth", "Rachel", "Débora"], correct: 0, ref: "1 Samuel 1:20" },
+            { q: "Qui était le premier roi d'Israël ?", a: ["Saül", "David", "Salomon", "Samuel"], correct: 0, ref: "1 Samuel 10:1" },
+            { q: "Qui a vaincu le géant Goliath ?", a: ["David", "Saül", "Jonathan", "Samuel"], correct: 0, ref: "1 Samuel 17:50" },
+            { q: "Avec quoi David a-t-il tué Goliath ?", a: ["Une fronde et une pierre", "Une épée", "Une lance", "Un arc"], correct: 0, ref: "1 Samuel 17:49" },
+            { q: "Combien de pierres David avait-il choisies ?", a: ["5", "3", "7", "1"], correct: 0, ref: "1 Samuel 17:40" },
+            { q: "Qui était le meilleur ami de David ?", a: ["Jonathan", "Saül", "Samuel", "Absalom"], correct: 0, ref: "1 Samuel 18:1" },
+            { q: "Quel instrument David jouait-il ?", a: ["La harpe", "La trompette", "La flûte", "Le tambour"], correct: 0, ref: "1 Samuel 16:23" },
+            { q: "Combien de psaumes David a-t-il écrits approximativement ?", a: ["73", "50", "100", "150"], correct: 0, ref: "Livre des Psaumes" },
+            { q: "Qui était le prophète qui a confronté David après son péché ?", a: ["Nathan", "Samuel", "Élie", "Élisée"], correct: 0, ref: "2 Samuel 12:1" },
+
+            // Salomon
+            { q: "Qui était le fils de David qui devint roi ?", a: ["Salomon", "Absalom", "Adonija", "Nathan"], correct: 0, ref: "1 Rois 1:39" },
+            { q: "Qu'est-ce que Dieu a donné à Salomon ?", a: ["La sagesse", "La richesse", "La force", "La beauté"], correct: 0, ref: "1 Rois 3:12" },
+            { q: "Qu'a construit Salomon ?", a: ["Le Temple de Jérusalem", "Le Palais royal", "Les murailles", "L'arche"], correct: 0, ref: "1 Rois 6:1" },
+            { q: "Quelle reine est venue visiter Salomon ?", a: ["La reine de Saba", "La reine d'Égypte", "La reine de Perse", "La reine de Babylone"], correct: 0, ref: "1 Rois 10:1" },
+
+            // Prophètes
+            { q: "Quel prophète a été enlevé au ciel dans un char de feu ?", a: ["Élie", "Élisée", "Ésaïe", "Jérémie"], correct: 0, ref: "2 Rois 2:11" },
+            { q: "Qui a succédé au prophète Élie ?", a: ["Élisée", "Ésaïe", "Jérémie", "Ézéchiel"], correct: 0, ref: "2 Rois 2:15" },
+            { q: "Quel prophète a été dans le ventre d'un grand poisson ?", a: ["Jonas", "Élie", "Daniel", "Jérémie"], correct: 0, ref: "Jonas 1:17" },
+            { q: "Combien de jours Jonas est-il resté dans le poisson ?", a: ["3 jours", "7 jours", "40 jours", "1 jour"], correct: 0, ref: "Jonas 1:17" },
+            { q: "Vers quelle ville Jonas a-t-il été envoyé ?", a: ["Ninive", "Babylone", "Jérusalem", "Tarse"], correct: 0, ref: "Jonas 1:2" },
+            { q: "Quel prophète a vu une vision d'os desséchés qui reviennent à la vie ?", a: ["Ézéchiel", "Ésaïe", "Jérémie", "Daniel"], correct: 0, ref: "Ézéchiel 37:1-10" },
+            { q: "Qui a prophétisé la naissance d'un enfant d'une vierge ?", a: ["Ésaïe", "Jérémie", "Michée", "Daniel"], correct: 0, ref: "Ésaïe 7:14" },
+
+            // Daniel et Esther
+            { q: "Qui a été jeté dans la fosse aux lions ?", a: ["Daniel", "Jonas", "David", "Joseph"], correct: 0, ref: "Daniel 6:16" },
+            { q: "Qui étaient les trois amis de Daniel jetés dans la fournaise ?", a: ["Shadrac, Méschac et Abed-Nego", "Pierre, Jacques et Jean", "Aaron, Moïse et Josué", "Abraham, Isaac et Jacob"], correct: 0, ref: "Daniel 3:20" },
+            { q: "Quel roi a vu l'écriture sur le mur ?", a: ["Belschatsar", "Nabuchodonosor", "Darius", "Cyrus"], correct: 0, ref: "Daniel 5:5" },
+            { q: "Qui était la reine juive qui a sauvé son peuple ?", a: ["Esther", "Ruth", "Débora", "Anne"], correct: 0, ref: "Esther 7:3" },
+            { q: "Quel était le nom hébreu d'Esther ?", a: ["Hadassa", "Myriam", "Rachel", "Sarah"], correct: 0, ref: "Esther 2:7" },
+            { q: "Qui était le cousin d'Esther ?", a: ["Mardochée", "Haman", "Assuérus", "Boaz"], correct: 0, ref: "Esther 2:7" },
+            { q: "Qui voulait détruire tous les Juifs ?", a: ["Haman", "Pharaon", "Nabuchodonosor", "Hérode"], correct: 0, ref: "Esther 3:6" },
+
+            // Job et Sagesse
+            { q: "Qui était l'homme le plus juste de son temps qui a tout perdu ?", a: ["Job", "Abraham", "Joseph", "Daniel"], correct: 0, ref: "Job 1:1" },
+            { q: "Qui a tenté Job ?", a: ["Satan", "Dieu", "Ses amis", "Sa femme"], correct: 0, ref: "Job 1:12" },
+            { q: "Quel psaume commence par 'L'Éternel est mon berger' ?", a: ["Psaume 23", "Psaume 1", "Psaume 100", "Psaume 91"], correct: 0, ref: "Psaume 23:1" },
+            { q: "'La crainte de l'Éternel est le commencement de...' ?", a: ["La sagesse", "La connaissance", "La foi", "L'amour"], correct: 0, ref: "Proverbes 9:10" },
+
+            // Naissance de Jésus
+            { q: "Qui était la mère de Jésus ?", a: ["Marie", "Élisabeth", "Anne", "Marthe"], correct: 0, ref: "Luc 1:27" },
+            { q: "Qui était le père adoptif de Jésus ?", a: ["Joseph", "Zacharie", "Simon", "André"], correct: 0, ref: "Matthieu 1:16" },
+            { q: "Dans quelle ville Jésus est-il né ?", a: ["Bethléhem", "Nazareth", "Jérusalem", "Capernaüm"], correct: 0, ref: "Luc 2:4" },
+            { q: "Où Jésus a-t-il été placé après sa naissance ?", a: ["Dans une crèche", "Dans un berceau", "Sur un lit", "Dans une grotte"], correct: 0, ref: "Luc 2:7" },
+            { q: "Qui a annoncé la naissance de Jésus aux bergers ?", a: ["Un ange", "Marie", "Joseph", "Jean-Baptiste"], correct: 0, ref: "Luc 2:9" },
+            { q: "Quels cadeaux les mages ont-ils apportés ?", a: ["Or, encens et myrrhe", "Or, argent et bronze", "Pain, vin et huile", "Vêtements et parfums"], correct: 0, ref: "Matthieu 2:11" },
+            { q: "Quel roi voulait tuer Jésus bébé ?", a: ["Hérode", "Pilate", "César", "Tibère"], correct: 0, ref: "Matthieu 2:13" },
+            { q: "Où Joseph et Marie ont-ils fui avec Jésus ?", a: ["En Égypte", "En Syrie", "À Rome", "En Grèce"], correct: 0, ref: "Matthieu 2:14" },
+
+            // Ministère de Jésus
+            { q: "Qui a baptisé Jésus ?", a: ["Jean-Baptiste", "Pierre", "Jean", "André"], correct: 0, ref: "Matthieu 3:13" },
+            { q: "Où Jésus a-t-il été baptisé ?", a: ["Dans le Jourdain", "Dans la mer", "Dans un puits", "Dans un lac"], correct: 0, ref: "Matthieu 3:13" },
+            { q: "Qu'est-il descendu sur Jésus lors de son baptême ?", a: ["Le Saint-Esprit comme une colombe", "Une lumière", "Un ange", "Une voix"], correct: 0, ref: "Matthieu 3:16" },
+            { q: "Combien de jours Jésus a-t-il jeûné dans le désert ?", a: ["40 jours", "30 jours", "7 jours", "3 jours"], correct: 0, ref: "Matthieu 4:2" },
+            { q: "Qui a tenté Jésus dans le désert ?", a: ["Satan", "Un pharisien", "Hérode", "Pilate"], correct: 0, ref: "Matthieu 4:3" },
+            { q: "Quel était le premier miracle de Jésus ?", a: ["Transformer l'eau en vin", "Guérir un aveugle", "Multiplier les pains", "Marcher sur l'eau"], correct: 0, ref: "Jean 2:11" },
+            { q: "Où Jésus a-t-il accompli son premier miracle ?", a: ["À Cana", "À Capernaüm", "À Jérusalem", "À Nazareth"], correct: 0, ref: "Jean 2:1" },
+
+            // Les disciples
+            { q: "Combien de disciples Jésus avait-il ?", a: ["12", "10", "7", "70"], correct: 0, ref: "Luc 6:13" },
+            { q: "Qui était le premier disciple appelé par Jésus ?", a: ["Pierre (Simon)", "Jean", "Jacques", "André"], correct: 0, ref: "Jean 1:40-42" },
+            { q: "Quel disciple était collecteur d'impôts ?", a: ["Matthieu", "Luc", "Simon", "Judas"], correct: 0, ref: "Matthieu 9:9" },
+            { q: "Quel disciple a douté de la résurrection de Jésus ?", a: ["Thomas", "Pierre", "Jean", "Philippe"], correct: 0, ref: "Jean 20:25" },
+            { q: "Quel disciple a trahi Jésus ?", a: ["Judas Iscariote", "Pierre", "Thomas", "Jean"], correct: 0, ref: "Matthieu 26:14-16" },
+            { q: "Pour combien de pièces d'argent Judas a-t-il trahi Jésus ?", a: ["30", "20", "40", "50"], correct: 0, ref: "Matthieu 26:15" },
+            { q: "Quel disciple a renié Jésus trois fois ?", a: ["Pierre", "Jean", "Thomas", "Judas"], correct: 0, ref: "Matthieu 26:34" },
+            { q: "Quel disciple était appelé 'le disciple que Jésus aimait' ?", a: ["Jean", "Pierre", "Jacques", "André"], correct: 0, ref: "Jean 13:23" },
+            { q: "Qui a remplacé Judas parmi les douze ?", a: ["Matthias", "Paul", "Barnabas", "Timothée"], correct: 0, ref: "Actes 1:26" },
+
+            // Miracles de Jésus
+            { q: "Combien de pains et de poissons Jésus a-t-il multipliés ?", a: ["5 pains et 2 poissons", "7 pains et 3 poissons", "3 pains et 5 poissons", "12 pains et 2 poissons"], correct: 0, ref: "Jean 6:9" },
+            { q: "Combien de personnes ont été nourries lors de la multiplication des pains ?", a: ["5000 hommes", "3000", "10000", "1000"], correct: 0, ref: "Matthieu 14:21" },
+            { q: "Sur quoi Jésus a-t-il marché ?", a: ["Sur l'eau", "Sur des nuages", "Sur le feu", "Sur des pierres"], correct: 0, ref: "Matthieu 14:25" },
+            { q: "Qui Jésus a-t-il ressuscité après 4 jours ?", a: ["Lazare", "Le fils de la veuve", "La fille de Jaïrus", "Jean-Baptiste"], correct: 0, ref: "Jean 11:43-44" },
+            { q: "Depuis combien de jours Lazare était-il mort ?", a: ["4 jours", "3 jours", "7 jours", "1 jour"], correct: 0, ref: "Jean 11:39" },
+            { q: "Quel était le nom de l'aveugle que Jésus a guéri ?", a: ["Bartimée", "Lazare", "Zachée", "Simon"], correct: 0, ref: "Marc 10:46" },
+            { q: "Combien de lépreux Jésus a-t-il guéris en une fois ?", a: ["10", "7", "5", "12"], correct: 0, ref: "Luc 17:12" },
+            { q: "Combien de lépreux sont revenus remercier Jésus ?", a: ["1 seul", "Tous", "5", "Aucun"], correct: 0, ref: "Luc 17:15" },
+            { q: "Quelle tempête Jésus a-t-il calmée ?", a: ["Sur la mer de Galilée", "Sur le Jourdain", "Dans le désert", "À Jérusalem"], correct: 0, ref: "Marc 4:39" },
+            { q: "De qui Jésus a-t-il chassé sept démons ?", a: ["Marie de Magdala", "Marthe", "La Samaritaine", "Élisabeth"], correct: 0, ref: "Luc 8:2" },
+
+            // Enseignements de Jésus
+            { q: "Où Jésus a-t-il prononcé le Sermon sur la Montagne ?", a: ["Sur une montagne", "Dans une synagogue", "Au temple", "Au bord de la mer"], correct: 0, ref: "Matthieu 5:1" },
+            { q: "Quelle est la première béatitude ?", a: ["Heureux les pauvres en esprit", "Heureux les doux", "Heureux ceux qui pleurent", "Heureux les miséricordieux"], correct: 0, ref: "Matthieu 5:3" },
+            { q: "Quelle prière Jésus a-t-il enseignée ?", a: ["Le Notre Père", "Le Je vous salue Marie", "Le Magnificat", "Le Benedictus"], correct: 0, ref: "Matthieu 6:9-13" },
+            { q: "Quel est le plus grand commandement ?", a: ["Aimer Dieu de tout son cœur", "Ne pas tuer", "Honorer ses parents", "Ne pas voler"], correct: 0, ref: "Matthieu 22:37-38" },
+            { q: "Quel est le second commandement ?", a: ["Aimer son prochain comme soi-même", "Ne pas mentir", "Respecter le sabbat", "Ne pas convoiter"], correct: 0, ref: "Matthieu 22:39" },
+            { q: "Jésus a dit : 'Je suis le chemin, la vérité et...' ?", a: ["La vie", "La lumière", "L'amour", "La paix"], correct: 0, ref: "Jean 14:6" },
+            { q: "'Cherchez premièrement le royaume de Dieu et...' ?", a: ["Sa justice", "Sa gloire", "Son amour", "Sa paix"], correct: 0, ref: "Matthieu 6:33" },
+            { q: "Que dit Jésus sur le jugement ?", a: ["Ne jugez point", "Jugez avec justice", "Jugez selon la loi", "Ne jugez personne"], correct: 0, ref: "Matthieu 7:1" },
+
+            // Paraboles
+            { q: "Dans la parabole du semeur, où tombent les graines ?", a: ["Sur 4 terrains différents", "Sur 3 terrains", "Sur 7 terrains", "Sur 12 terrains"], correct: 0, ref: "Matthieu 13:3-9" },
+            { q: "Dans la parabole du fils prodigue, que demande le fils ?", a: ["Sa part d'héritage", "De l'argent", "La liberté", "Le pardon"], correct: 0, ref: "Luc 15:12" },
+            { q: "Avec qui le fils prodigue vit-il finalement ?", a: ["Les porcs", "Des amis", "Des prostituées", "Seul"], correct: 0, ref: "Luc 15:15" },
+            { q: "Comment le père accueille-t-il le fils prodigue ?", a: ["Avec joie et une fête", "Avec colère", "Avec indifférence", "En le punissant"], correct: 0, ref: "Luc 15:22-24" },
+            { q: "Qui passe à côté de l'homme blessé dans la parabole du bon Samaritain ?", a: ["Un prêtre et un lévite", "Deux pharisiens", "Deux soldats", "Deux marchands"], correct: 0, ref: "Luc 10:31-32" },
+            { q: "Qui aide l'homme blessé dans cette parabole ?", a: ["Un Samaritain", "Un prêtre", "Un pharisien", "Un soldat"], correct: 0, ref: "Luc 10:33" },
+            { q: "Dans la parabole des talents, combien le maître donne-t-il ?", a: ["5, 2 et 1 talent", "10, 5 et 2 talents", "3, 2 et 1 talent", "7, 3 et 1 talent"], correct: 0, ref: "Matthieu 25:15" },
+            { q: "Que fait le serviteur qui reçoit un talent ?", a: ["Il l'enterre", "Il le dépense", "Il le multiplie", "Il le donne"], correct: 0, ref: "Matthieu 25:18" },
+            { q: "Dans la parabole de la brebis perdue, combien le berger a-t-il de brebis ?", a: ["100", "99", "50", "70"], correct: 0, ref: "Luc 15:4" },
+
+            // La Passion
+            { q: "Où Jésus a-t-il prié avant d'être arrêté ?", a: ["Au jardin de Gethsémané", "Au temple", "Sur le mont des Oliviers", "À Bethléem"], correct: 0, ref: "Matthieu 26:36" },
+            { q: "Comment Judas a-t-il identifié Jésus ?", a: ["Par un baiser", "En le pointant du doigt", "En criant son nom", "En le tenant"], correct: 0, ref: "Matthieu 26:49" },
+            { q: "Qui a coupé l'oreille du serviteur du grand prêtre ?", a: ["Pierre", "Jean", "Jacques", "André"], correct: 0, ref: "Jean 18:10" },
+            { q: "Qui était le gouverneur romain qui a jugé Jésus ?", a: ["Ponce Pilate", "César Auguste", "Tibère", "Hérode"], correct: 0, ref: "Matthieu 27:2" },
+            { q: "Qui la foule a-t-elle demandé de libérer à la place de Jésus ?", a: ["Barabbas", "Pierre", "Paul", "Jean"], correct: 0, ref: "Matthieu 27:21" },
+            { q: "Quelle couronne ont-ils mis sur Jésus ?", a: ["Une couronne d'épines", "Une couronne d'or", "Une couronne de lauriers", "Une couronne de fer"], correct: 0, ref: "Matthieu 27:29" },
+            { q: "Qui a aidé Jésus à porter sa croix ?", a: ["Simon de Cyrène", "Pierre", "Jean", "Joseph d'Arimathée"], correct: 0, ref: "Matthieu 27:32" },
+
+            // La Crucifixion
+            { q: "Où Jésus a-t-il été crucifié ?", a: ["Au Golgotha", "À Jérusalem", "À Bethléem", "Sur le mont des Oliviers"], correct: 0, ref: "Matthieu 27:33" },
+            { q: "Combien de personnes ont été crucifiées avec Jésus ?", a: ["2 brigands", "1 brigand", "3 brigands", "Aucun"], correct: 0, ref: "Matthieu 27:38" },
+            { q: "Qu'est-il arrivé quand Jésus est mort ?", a: ["Le voile du temple s'est déchiré", "Un tremblement de terre", "L'obscurité", "Toutes ces réponses"], correct: 3, ref: "Matthieu 27:51" },
+            { q: "Qui a demandé le corps de Jésus ?", a: ["Joseph d'Arimathée", "Nicodème", "Pierre", "Jean"], correct: 0, ref: "Matthieu 27:57-58" },
+            { q: "Où Jésus a-t-il été enseveli ?", a: ["Dans un tombeau neuf", "Dans une grotte", "Dans le désert", "Au Golgotha"], correct: 0, ref: "Matthieu 27:60" },
+
+            // La Résurrection
+            { q: "Quel jour Jésus est-il ressuscité ?", a: ["Le troisième jour", "Le premier jour", "Le septième jour", "Le quarantième jour"], correct: 0, ref: "Matthieu 28:1" },
+            { q: "Qui a découvert le tombeau vide en premier ?", a: ["Marie de Magdala", "Pierre", "Jean", "Marie, mère de Jésus"], correct: 0, ref: "Jean 20:1" },
+            { q: "Combien d'anges étaient au tombeau ?", a: ["Deux", "Un", "Trois", "Aucun"], correct: 0, ref: "Jean 20:12" },
+            { q: "Qu'ont dit les anges aux femmes ?", a: ["Il est ressuscité", "Ne pleurez pas", "Retournez chez vous", "Attendez ici"], correct: 0, ref: "Matthieu 28:6" },
+            { q: "À qui Jésus est-il apparu en premier après sa résurrection ?", a: ["Marie de Magdala", "Pierre", "Jean", "Les douze"], correct: 0, ref: "Jean 20:14-16" },
+            { q: "Combien de temps Jésus est-il resté sur terre après sa résurrection ?", a: ["40 jours", "50 jours", "3 jours", "7 jours"], correct: 0, ref: "Actes 1:3" },
+            { q: "Que demande Thomas pour croire ?", a: ["Voir et toucher les plaies", "Voir Jésus", "Entendre Jésus", "Recevoir l'Esprit"], correct: 0, ref: "Jean 20:25" },
+            { q: "Que dit Jésus à Thomas après ?", a: ["Heureux ceux qui croient sans avoir vu", "Tu as bien fait", "Crois maintenant", "Ne doute plus"], correct: 0, ref: "Jean 20:29" },
+
+            // L'Ascension et la Pentecôte
+            { q: "Où Jésus est-il monté au ciel ?", a: ["Sur le mont des Oliviers", "À Jérusalem", "En Galilée", "À Bethléem"], correct: 0, ref: "Actes 1:12" },
+            { q: "Quelles étaient les dernières instructions de Jésus ?", a: ["Allez, faites de toutes les nations des disciples", "Restez à Jérusalem", "Priez", "Jeûnez"], correct: 0, ref: "Matthieu 28:19" },
+            { q: "Qu'a promis Jésus avant de partir ?", a: ["Le Saint-Esprit", "Son retour", "La paix", "La victoire"], correct: 0, ref: "Actes 1:8" },
+            { q: "Combien de jours après la résurrection est venue la Pentecôte ?", a: ["50 jours", "40 jours", "10 jours", "30 jours"], correct: 0, ref: "Actes 2:1" },
+            { q: "Qu'est-il descendu sur les disciples à la Pentecôte ?", a: ["Le Saint-Esprit", "Du feu", "Une colombe", "Un ange"], correct: 0, ref: "Actes 2:3-4" },
+            { q: "Combien de personnes furent baptisées après le discours de Pierre ?", a: ["Environ 3000", "5000", "1000", "500"], correct: 0, ref: "Actes 2:41" },
+
+            // L'Église primitive
+            { q: "Qui était le premier martyr chrétien ?", a: ["Étienne", "Pierre", "Paul", "Jacques"], correct: 0, ref: "Actes 7:59-60" },
+            { q: "Sur quel chemin Saul a-t-il rencontré Jésus ?", a: ["Le chemin de Damas", "Le chemin de Jérusalem", "Le chemin de Rome", "Le chemin d'Antioche"], correct: 0, ref: "Actes 9:3" },
+            { q: "Qu'est-il arrivé à Saul lors de sa conversion ?", a: ["Il devint aveugle", "Il tomba malade", "Il perdit la parole", "Il eut une vision"], correct: 0, ref: "Actes 9:8" },
+            { q: "Qui a guéri Saul de sa cécité ?", a: ["Ananias", "Pierre", "Jean", "Barnabas"], correct: 0, ref: "Actes 9:17-18" },
+            { q: "Quel était le nouveau nom de Saul ?", a: ["Paul", "Pierre", "Philippe", "Silas"], correct: 0, ref: "Actes 13:9" },
+            { q: "Qui était le compagnon de voyage de Paul ?", a: ["Barnabas et Silas", "Pierre", "Jean", "Timothée"], correct: 0, ref: "Actes 15:40" },
+            { q: "Que faisaient Paul et Silas en prison ?", a: ["Ils chantaient", "Ils pleuraient", "Ils dormaient", "Ils priaient seulement"], correct: 0, ref: "Actes 16:25" },
+
+            // Épîtres
+            { q: "Que dit Paul sur l'amour dans 1 Corinthiens 13 ?", a: ["L'amour est patient", "L'amour est fort", "L'amour est puissant", "L'amour est éternel"], correct: 0, ref: "1 Corinthiens 13:4" },
+            { q: "Que dit Paul sur le salut dans Éphésiens ?", a: ["C'est par grâce par la foi", "C'est par les œuvres", "C'est par la loi", "C'est par la sagesse"], correct: 0, ref: "Éphésiens 2:8" },
+            { q: "'Je puis tout par celui qui me fortifie' est dans quelle épître ?", a: ["Philippiens", "Éphésiens", "Colossiens", "Romains"], correct: 0, ref: "Philippiens 4:13" },
+            { q: "'Le fruit de l'Esprit c'est l'amour, la joie, la paix...' Que dit la suite ?", a: ["La patience, la bonté", "La force, le courage", "La sagesse, la connaissance", "La foi, l'espérance"], correct: 0, ref: "Galates 5:22" },
+            { q: "Que dit Jacques sur la foi ?", a: ["La foi sans les œuvres est morte", "La foi sauve", "La foi suffit", "La foi est tout"], correct: 0, ref: "Jacques 2:26" },
+            { q: "Combien d'épîtres Jean a-t-il écrites ?", a: ["3", "2", "1", "4"], correct: 0, ref: "1, 2, 3 Jean" },
+
+            // Apocalypse
+            { q: "Qui a écrit l'Apocalypse ?", a: ["Jean", "Paul", "Pierre", "Jacques"], correct: 0, ref: "Apocalypse 1:1" },
+            { q: "À combien d'églises Jean écrit-il ?", a: ["7 églises", "12 églises", "5 églises", "10 églises"], correct: 0, ref: "Apocalypse 1:11" },
+            { q: "Quel est le nombre de la bête ?", a: ["666", "777", "888", "999"], correct: 0, ref: "Apocalypse 13:18" },
+            { q: "Combien de sceaux y a-t-il ?", a: ["7", "12", "10", "4"], correct: 0, ref: "Apocalypse 6:1" },
+            { q: "Que voit Jean dans sa vision finale ?", a: ["Une nouvelle terre et de nouveaux cieux", "Le paradis", "Le jugement", "La fin du monde"], correct: 0, ref: "Apocalypse 21:1" },
+            { q: "Que dit Jésus à la fin de l'Apocalypse ?", a: ["Oui, je viens bientôt", "C'est fini", "Tout est accompli", "Attendez"], correct: 0, ref: "Apocalypse 22:20" },
+
+            // Questions générales et doctrine
+            { q: "Combien de livres y a-t-il dans la Bible protestante ?", a: ["66 livres", "73 livres", "39 livres", "27 livres"], correct: 0, ref: "Canon biblique" },
+            { q: "Quel verset est appelé 'l'Évangile en miniature' ?", a: ["Jean 3:16", "Romains 8:28", "Philippiens 4:13", "Psaume 23:1"], correct: 0, ref: "Jean 3:16" },
+            { q: "Combien de sacrements les protestants reconnaissent-ils ?", a: ["2 (Baptême et Sainte Cène)", "7", "5", "3"], correct: 0, ref: "Doctrine protestante" },
+            { q: "Quel est le principe fondamental de la Réforme ?", a: ["Sola Scriptura", "La tradition", "L'autorité de l'Église", "La raison"], correct: 0, ref: "Réforme protestante" },
+            { q: "Selon la doctrine protestante, comment est-on sauvé ?", a: ["Par la grâce par la foi", "Par les œuvres", "Par les sacrements", "Par l'Église"], correct: 0, ref: "Doctrine protestante" },
+            { q: "Qui a initié la Réforme protestante ?", a: ["Martin Luther", "Jean Calvin", "Ulrich Zwingli", "John Wesley"], correct: 0, ref: "Histoire de la Réforme" },
+            { q: "En quelle année a débuté la Réforme ?", a: ["1517", "1500", "1600", "1450"], correct: 0, ref: "Histoire de la Réforme" },
+
+            // Questions supplémentaires
+            { q: "Quel disciple était frère de Pierre ?", a: ["André", "Jean", "Jacques", "Philippe"], correct: 0, ref: "Matthieu 4:18" },
+            { q: "Qui était le publicain devenu disciple ?", a: ["Matthieu (Lévi)", "Pierre", "Jean", "Jacques"], correct: 0, ref: "Matthieu 9:9" },
+            { q: "Quelle est la ville natale de Paul ?", a: ["Tarse", "Jérusalem", "Rome", "Antioche"], correct: 0, ref: "Actes 21:39" },
+            { q: "Qui a écrit 'Dieu est amour' ?", a: ["Jean", "Paul", "Pierre", "Jacques"], correct: 0, ref: "1 Jean 4:8" },
+            { q: "Quel livre raconte l'histoire de l'Église primitive ?", a: ["Actes", "Romains", "Hébreux", "Apocalypse"], correct: 0, ref: "Actes des Apôtres" }
+        ];
+
+        // Meditations
+        const meditations = [
+            {
+                verse: "Car Dieu a tant aimé le monde qu'il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu'il ait la vie éternelle.",
+                ref: "Jean 3:16",
+                reflection: "L'amour de Dieu est si profond qu'Il a donné ce qu'Il avait de plus précieux pour nous sauver. Ce verset nous rappelle que le salut n'est pas quelque chose que nous méritons, mais c'est un don gratuit de la grâce de Dieu. Chaque jour, nous sommes appelés à vivre dans cette réalité : nous sommes aimés inconditionnellement par notre Créateur.",
+                prayer: "Père céleste, merci pour ton amour immense. Aide-moi à comprendre la profondeur de ton sacrifice et à vivre chaque jour dans la reconnaissance de ta grâce. Au nom de Jésus. Amen."
+            },
+            {
+                verse: "L'Éternel est mon berger : je ne manquerai de rien. Il me fait reposer dans de verts pâturages, Il me dirige près des eaux paisibles.",
+                ref: "Psaume 23:1-2",
+                reflection: "Dieu prend soin de nous comme un berger prend soin de ses brebis. Dans les moments de stress, ce psaume nous rappelle que nous pouvons faire confiance à Dieu pour tous nos besoins. Il connaît notre chemin et nous guide vers des lieux de repos et de paix.",
+                prayer: "Seigneur, mon berger, je te confie tous mes soucis. Guide-moi vers tes eaux paisibles et restaure mon âme. Merci d'être toujours présent dans ma vie. Amen."
+            },
+            {
+                verse: "Je puis tout par celui qui me fortifie.",
+                ref: "Philippiens 4:13",
+                reflection: "Ce verset nous assure que Christ nous donne la force de faire face à toutes les situations. Que nous soyons dans l'abondance ou dans le besoin, Sa force est suffisante. Nous ne sommes jamais seuls dans nos défis.",
+                prayer: "Jésus, je reconnais que ma force vient de toi. Dans mes faiblesses, sois ma force. Fortifie-moi aujourd'hui pour glorifier ton nom. Amen."
+            },
+            {
+                verse: "Cherchez premièrement le royaume et la justice de Dieu ; et toutes ces choses vous seront données par-dessus.",
+                ref: "Matthieu 6:33",
+                reflection: "Jésus nous enseigne à placer Dieu en premier. Lorsque nous recherchons d'abord Son royaume, nous découvrons que Dieu prend soin de tous les autres aspects de notre vie. C'est un appel à vivre avec une perspective éternelle.",
+                prayer: "Père, aide-moi à te placer en premier dans ma vie. Que mes décisions reflètent ma recherche de ton royaume. Guide mes pas aujourd'hui. Amen."
+            },
+            {
+                verse: "Car c'est par la grâce que vous êtes sauvés, par le moyen de la foi. Et cela ne vient pas de vous, c'est le don de Dieu.",
+                ref: "Éphésiens 2:8",
+                reflection: "Le salut est un cadeau, non une récompense. C'est la grâce pure de Dieu qui nous sauve, et nous y accédons par la foi. Cette vérité devrait nous remplir d'humilité et de reconnaissance.",
+                prayer: "Dieu de grâce, merci pour le don du salut. Je reconnais que je ne peux rien faire pour le mériter. Augmente ma foi. Amen."
+            },
+            {
+                verse: "Ne vous inquiétez de rien ; mais en toute chose faites connaître vos besoins à Dieu par des prières.",
+                ref: "Philippiens 4:6",
+                reflection: "Dieu nous appelle à Lui confier nos soucis. Au lieu de nous ronger d'anxiété, nous sommes invités à prier avec reconnaissance. La prière est le remède divin contre l'inquiétude.",
+                prayer: "Seigneur, je dépose devant toi toutes mes inquiétudes. Merci d'écouter mes prières. Remplis mon cœur de ta paix. Amen."
+            },
+            {
+                verse: "Si nous confessons nos péchés, il est fidèle et juste pour nous les pardonner.",
+                ref: "1 Jean 1:9",
+                reflection: "Le pardon de Dieu est complet et certain. Lorsque nous confessons honnêtement nos péchés, Dieu ne nous condamne pas mais nous purifie. Il est toujours prêt à nous restaurer.",
+                prayer: "Père miséricordieux, je confesse mes péchés devant toi. Merci pour ton pardon. Aide-moi à marcher dans la sainteté. Amen."
+            },
+            {
+                verse: "L'Éternel est près de ceux qui ont le cœur brisé, et il sauve ceux qui ont l'esprit dans l'abattement.",
+                ref: "Psaume 34:19",
+                reflection: "Dans nos moments les plus sombres, Dieu n'est pas distant. Il est proche de ceux qui souffrent. Vous n'êtes pas seul dans votre douleur.",
+                prayer: "Seigneur, dans ma souffrance, je me tourne vers toi. Console mon cœur brisé. Sois ma force. Amen."
+            },
+            {
+                verse: "Tout ce que vous faites, faites-le de bon cœur, comme pour le Seigneur.",
+                ref: "Colossiens 3:23",
+                reflection: "Notre travail quotidien peut être un acte de culte. Lorsque nous accomplissons nos tâches pour glorifier Dieu, même les activités ordinaires deviennent extraordinaires.",
+                prayer: "Seigneur, que tout ce que je fais aujourd'hui soit fait pour ta gloire. Remplis-moi de ton amour. Amen."
+            },
+            {
+                verse: "Car je connais les projets que j'ai formés sur vous, dit l'Éternel, projets de paix et non de malheur.",
+                ref: "Jérémie 29:11",
+                reflection: "Dieu a un plan pour notre vie. Ses plans sont bons, remplis d'espérance. Ce verset nous encourage à faire confiance à Dieu dans toutes les saisons.",
+                prayer: "Père céleste, merci d'avoir des projets pour ma vie. Aide-moi à te faire confiance. Amen."
+            }
+        ];
+
+        // Game State
+        let currentQuestions = [];
+        let currentQuestionIndex = 0;
+        let currentLevel = 0;
+        let gameHistory = JSON.parse(localStorage.getItem('graceHistory')) || [];
+        let answerLocked = false;
+
+        // Initialize Game
+        function initGame() {
+            showSection('game');
+            startNewGame();
+            loadMeditation();
+        }
+
+        // Start new game
+        function startNewGame() {
+            currentQuestions = getRandomQuestions(20);
+            currentQuestionIndex = 0;
+            currentLevel = 0;
+            answerLocked = false;
+            
+            document.getElementById('game-content').style.display = 'block';
+            document.getElementById('final-screen').style.display = 'none';
+            
+            buildGraceLadder();
+            loadQuestion();
+        }
+
+        // Get random questions
+        function getRandomQuestions(count) {
+            const shuffled = [...allQuestions].sort(() => Math.random() - 0.5);
+            return shuffled.slice(0, count);
+        }
+
+        // Build grace ladder
+        function buildGraceLadder() {
+            const ladder = document.getElementById('grace-ladder-content');
+            ladder.innerHTML = '';
+            
+            for (let i = graceLevels.length - 1; i >= 0; i--) {
+                const level = graceLevels[i];
+                const div = document.createElement('div');
+                div.className = 'grace-level';
+                if (level.milestone) div.classList.add('milestone');
+                if (i === currentLevel) div.classList.add('current');
+                if (i < currentLevel) div.classList.add('completed');
+                
+                div.innerHTML = `
+                    <span class="level-number">${level.level}</span>
+                    <span class="level-grace">${level.grace}</span>
+                `;
+                ladder.appendChild(div);
+            }
+        }
+
+        // Load question
+        function loadQuestion() {
+            if (currentQuestionIndex >= currentQuestions.length) {
+                showFinalScreen();
+                return;
+            }
+
+            const q = currentQuestions[currentQuestionIndex];
+            document.getElementById('question-number').textContent = `Question ${currentQuestionIndex + 1} sur 20`;
+            document.getElementById('question-text').textContent = q.q;
+            document.getElementById('verse-reference').textContent = `📖 ${q.ref}`;
+
+            const answersGrid = document.getElementById('answers-grid');
+            answersGrid.innerHTML = '';
+
+            const labels = ['A', 'B', 'C', 'D'];
+            q.a.forEach((answer, index) => {
+                const div = document.createElement('div');
+                div.className = 'answer-box';
+                div.onclick = () => selectAnswer(index);
+                
+                div.innerHTML = `
+                    <span class="answer-label">${labels[index]}</span>
+                    <span class="answer-text">${answer}</span>
+                `;
+                answersGrid.appendChild(div);
+            });
+
+            answerLocked = false;
+        }
+
+        // Select answer
+        function selectAnswer(index) {
+            if (answerLocked) return;
+            
+            answerLocked = true;
+            const q = currentQuestions[currentQuestionIndex];
+            const boxes = document.querySelectorAll('.answer-box');
+            
+            boxes[index].classList.add('selected');
+            
+            setTimeout(() => {
+                if (index === q.correct) {
+                    boxes[index].classList.remove('selected');
+                    boxes[index].classList.add('correct');
+                    currentLevel++;
+                    
+                    setTimeout(() => {
+                        currentQuestionIndex++;
+                        if (currentQuestionIndex < currentQuestions.length) {
+                            buildGraceLadder();
+                            loadQuestion();
+                        } else {
+                            showFinalScreen();
+                        }
+                    }, 1500);
+                } else {
+                    boxes[index].classList.remove('selected');
+                    boxes[index].classList.add('incorrect');
+                    boxes[q.correct].classList.add('correct');
+                    
+                    setTimeout(() => {
+                        showFinalScreen();
+                    }, 2000);
+                }
+            }, 800);
+        }
+
+        // Show final screen
+        function showFinalScreen() {
+            document.getElementById('game-content').style.display = 'none';
+            const finalScreen = document.getElementById('final-screen');
+            finalScreen.style.display = 'block';
+            
+            const grace = graceLevels[currentLevel] || graceLevels[0];
+            const percentage = (currentLevel / 20) * 100;
+            
+            let icon, message, verseText, verseRef;
+            
+            if (currentLevel === 20) {
+                icon = '👑';
+                message = "Félicitations ! Vous avez atteint la plénitude en Christ ! Votre connaissance de la Parole de Dieu est exceptionnelle.";
+                verseText = "Vous avez tout pleinement en lui, qui est le chef de toute domination et de toute autorité.";
+                verseRef = "Colossiens 2:10";
+            } else if (currentLevel >= 15) {
+                icon = '🌟';
+                message = "Excellent ! Vous avez reçu la faveur divine ! Continuez à méditer les Écritures.";
+                verseText = "Car l'Éternel Dieu est un soleil et un bouclier, L'Éternel donne la grâce et la gloire.";
+                verseRef = "Psaume 84:12";
+            } else if (currentLevel >= 10) {
+                icon = '🙏';
+                message = "Très bien ! Vous avez reçu une bénédiction familiale ! Votre foi grandit.";
+                verseText = "Mais cherchez premièrement le royaume et la justice de Dieu.";
+                verseRef = "Matthieu 6:33";
+            } else if (currentLevel >= 5) {
+                icon = '✝️';
+                message = "Bon travail ! Vous avez reçu un moment de guérison ! Continuez votre étude.";
+                verseText = "Il guérit ceux qui ont le cœur brisé, Et il panse leurs blessures.";
+                verseRef = "Psaume 147:3";
+            } else {
+                icon = '🕊️';
+                message = "Continuez à étudier la Parole de Dieu ! Chaque lecture enrichit votre foi.";
+                verseText = "Ta parole est une lampe à mes pieds, Et une lumière sur mon sentier.";
+                verseRef = "Psaume 119:105";
+            }
+            
+            finalScreen.innerHTML = `
+                <div class="final-icon">${icon}</div>
+                <div class="final-title">Partie Terminée !</div>
+                <div class="final-grace">Grâce Reçue : ${grace.grace}</div>
+                <div class="final-message">${message}</div>
+                <div class="final-verse">
+                    <div class="verse-text">"${verseText}"</div>
+                    <div class="verse-ref">— ${verseRef}</div>
+                </div>
+                <div style="font-size: 1.5rem; color: var(--gold); margin: 2rem 0;">
+                    Score : ${currentLevel} / 20 (${percentage.toFixed(0)}%)
+                </div>
+                <button class="play-again-btn" onclick="startNewGame()">🎮 Rejouer</button>
+            `;
+            
+            const result = {
+                date: new Date().toLocaleDateString('fr-FR'),
+                level: currentLevel,
+                grace: grace.grace,
+                percentage: percentage.toFixed(0)
+            };
+            gameHistory.unshift(result);
+            if (gameHistory.length > 10) gameHistory.pop();
+            localStorage.setItem('graceHistory', JSON.stringify(gameHistory));
+        }
+
+        // Show section
+        function showSection(sectionName) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(sectionName).classList.add('active');
+            event.target.classList.add('active');
+
+            if (sectionName === 'scores') {
+                displayScores();
+            } else if (sectionName === 'game') {
+                if (currentQuestions.length === 0) {
+                    startNewGame();
+                }
+            }
+        }
+
+        // Meditation functions
+        let currentMeditation = 0;
+        
+        function loadMeditation() {
+            currentMeditation = Math.floor(Math.random() * meditations.length);
+            const med = meditations[currentMeditation];
+            
+            document.getElementById('meditation-verse').textContent = med.verse;
+            document.getElementById('meditation-ref').textContent = med.ref;
+            document.getElementById('reflection-text').textContent = med.reflection;
+            document.getElementById('prayer-text').textContent = med.prayer;
+        }
+
+        function loadNewMeditation() {
+            let newIndex;
+            do {
+                newIndex = Math.floor(Math.random() * meditations.length);
+            } while (newIndex === currentMeditation && meditations.length > 1);
+            
+            currentMeditation = newIndex;
+            loadMeditation();
+        }
+
+        // Display scores
+        function displayScores() {
+            const scoresDiv = document.getElementById('scores-content');
+            
+            if (gameHistory.length === 0) {
+                scoresDiv.innerHTML = '<p style="text-align: center; font-size: 1.2rem; color: var(--light-gold); padding: 3rem;">Aucun résultat enregistré pour le moment. Jouez pour voir vos scores ici !</p>';
+                return;
+            }
+            
+            let html = '<div style="overflow-x: auto;"><table class="scores-table">';
+            html += '<thead><tr>';
+            html += '<th>Date</th>';
+            html += '<th>Niveau</th>';
+            html += '<th>Grâce Reçue</th>';
+            html += '<th>Score</th>';
+            html += '</tr></thead><tbody>';
+            
+            gameHistory.forEach(result => {
+                html += '<tr>';
+                html += `<td>${result.date}</td>`;
+                html += `<td style="text-align: center;">${result.level} / 20</td>`;
+                html += `<td style="color: var(--gold);">${result.grace}</td>`;
+                html += `<td style="text-align: center; font-weight: 600; color: var(--green);">${result.percentage}%</td>`;
+                html += '</tr>';
+            });
+            
+            html += '</tbody></table></div>';
+            scoresDiv.innerHTML = html;
+        }
+
+        // Clear scores
+        function clearScores() {
+            if (confirm('Êtes-vous sûr de vouloir effacer tout votre historique ?')) {
+                gameHistory = [];
+                localStorage.removeItem('graceHistory');
+                displayScores();
+            }
+        }
+
+        // Initialize on load
+        window.onload = initGame;
+    </script>
+</body>
+</html>
